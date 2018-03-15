@@ -1,5 +1,4 @@
 * Home
-* Installation & Usage
 * Common Properties
 * Atoms
   * Archive Title
