@@ -228,20 +228,85 @@ Displays an image wrapped in a figure element
 ## Logo
 Displays a logo with accompanying rich snippets.
 
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes| array | The custom logo attributes. | ``['href' =>  esc_url( home_url('/') ), 'itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/Organization',]`` |
+| alt | string | The alt text for the logo | ``'__('Logo', 'components')'`` |
+| default | array | The default logo image | ``['src' => '', 'height' => '', 'width' => '']`` |
+| defaultTransparent | array| The logo for transparent headers | ``['src' => '', 'height' => '', 'width' => '']`` |
+| mobile | array | The logo image displayed for cellphones | ``['src' => '', 'height' => '', 'width' => '']`` |
+| mobileTransparent | array | The transparent logo image displayed for cellphones | ``['src' => '', 'height' => '', 'width' => '']`` |
+| tablet | array | The logo image displayed for tablets | ``['src' => '', 'height' => '', 'width' => '']`` |
+| tabletTransparent | array | The transparent logo image displayed for tablets | ``'large'`` |
+| title | string | The title for the logo | ``'esc_attr( get_bloginfo('name') )'`` |
+
 &nbsp;
 ## Menu
+Displays a WordPress menu.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes| array | The custom menu attributes. | ``['itemtype' =>  'http://schema.org/SiteNavigationElement', 'itemscope' => 'itemscope']`` |
+| args | array | Custom arguments for wp_nav_menu | ``[]`` |
+| collapse | boolean | Whether submenu items should be collapsed for mobile menus or not | ``true`` |
+| dropdown | boolean | Whether to show submenu items or not | ``true`` |
+| hamburger | array | Accepts 'mobile' to display a hamburger menu under 767px viewport width, 'tablet' for under 1024px viewport width and 'always' to always display the hamburger menu. | ``'mobile'`` |
+| indicator | boolean | If submenus should be indicated by a downward arrow | ``true`` |
+| menu | string | The logo image displayed for tablets | ``''`` |
+| view | string | Custom menu style. Accepts dark for a dark mobile menu, fixed, left or right to display a hamburger menu variation. | ``''`` |
 
 &nbsp;
 ## Meta
+Displays the values from a custom meta field
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| after | string | A string echoed after the meta information | ``''`` |
+| before | string | A string echoed before the meta information | ``''`` |
+| key | string | The key for the custom meta field . | ``''`` |
+| id | int | Passes a post id. | ``get_the_ID()`` |
+| meta | string | An optional string with meta information | ``''`` |
 
 &nbsp;
 ## Modal
+Renders a modal, hidden by default. Can be made visible by own liking with a JavaScript click event.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | Custom modal attributes | ``['data' => ['id' => uniqid()]]`` |
+| content | string | The content of the modal | ``''`` |
 
 &nbsp;
 ## Pagination
+Displays a pagination element for use in archives, grids and single posts
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| format | string | The format of the pagination link | ``'/page/%#%'`` |
+| next | string | The next text within the pagination | ``'&rsaquo;'`` |
+| pagination | string | An optional pagination element. Overwrites the default output of this atom. | ``''`` |
+| prev | string | The previous text within the pagination  | ``'&lsaquo;'`` |
+| size | int | The amount of pagination numbers | ``2`` |
+| type | string | The type of pagination. Accepts 'numbers', 'arrows' (for archives or grids) or 'post' (for pagination at single posts). | ``'numbers'`` |
+| query | string | The WP_Query object this pagination is related to. Required for arrows and numbers type. | ``$wp_query`` |
 
 &nbsp;
 ## Rate
+Displays a component with a certain rating value displayed by stars, which may optionally be influenced by visitors.
+The rating component stores it value in the components_rating meta field and the rating count in components_rating_count by default. These fields are also used for ajax-powered ratings.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | Custom rate attributes | ``['itemprop' => 'aggregateRating', 'itemscope' => 'itemscope', 'itemtype'  => 'http://schema.org/AggregateRating']`` |
+| author | string | An optional author for this review | ``''`` |
+| authorType | string | The itemtype for this author | ``'http://schema.org/Person'`` |
+| count | string | The count of ratings | ``get_post_meta(get_the_ID(), 'components_rating_count', true)`` |
+| id | string | The id for the post that is rated | ``get_the_ID()`` |
+| max | string | The maximum rating value | ``5`` |
+| min | string | The minimum rating value | ``0`` |
+| rate | boolean | If visitors can rate | ``true`` |
+| reviewed | string | The name of the item that is being reviewed | ``''`` |
+| value | string | An optional author for this review | ``get_post_meta(get_the_ID(), 'components_rating', true) ? get_post_meta(get_the_ID(), 'components_rating', true) : 0`` |
 
 &nbsp;
 ## Scroll
