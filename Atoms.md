@@ -12,7 +12,7 @@ MakeitWorkPress\WP_Components\Build::atom( 'image', ['lazyload' => true] );
 The archive title automatically displays a title if it is used within a post, category or taxonomy archive. Often, this is in the archive.php, category.php or taxonomy.php theme template file.
 
 | Property | Type | Description| Default Values |
-| ------------- |:-------------:|:-------------:| -----:|
+| ------------- |-------------|-------------|-----|
 | custom | string | A custom title | '' |
 | types | array | The default titles for different kind of archives | See below |
 
@@ -36,6 +36,18 @@ The archive title automatically displays a title if it is used within a post, ca
 ```
 
 ## Author
+
+| Property | Type | Description| Default Values |
+| ------------- |-------------|-------------|-----|
+| attributes | array | Custom attributes | See below |
+| avatar | string | The avatar image element for | get_avatar( $post->post_author, 100 ) |
+| description | string | Author Description | get_the_author_meta( 'description' ) |
+| imageFloat | string | The float of the author avatar. Accepts 'none', 'left', 'center', 'right' | 'none'|
+| imageRounded | boolean| If the image should be rounded or not. | true |
+| jobTitle | string | An optional job title for the author | '' |
+| name | string | The name of the author | get_the_author() |
+| prepend | string | A custom string before the author's name | '' |
+| url | string | The url to the author's page | esc_url( get_author_posts_url( $post->post_author ) ) |
 
 ## Breadcrumbs
 
