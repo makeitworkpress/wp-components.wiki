@@ -358,19 +358,6 @@ Displays a set of sharing buttons
 The default sharing links are set-up with the networks attribute, and they get their sources from the following code:
 
 ```php
-if( has_post_thumbnail($postID) ) {
-    $id     = get_post_thumbnail_id( $postID );
-    $image  = wp_get_attachment_image_url( $id, isset( $atom['size'] ) ? $atom['size'] : 'large' );
-} else {
-    $image  = '';
-}
-
-$image  = isset( $atom['image'] )   ? $atom['image']    : $image;
-$source = isset( $atom['source'] )  ? $atom['source']   : get_bloginfo('name');
-$title  = isset( $atom['title'] )   ? $atom['title']    : rawurlencode( get_the_title($postID) );
-$url    = isset( $atom['url'] )     ? $atom['url']      : rawurlencode( get_permalink($postID) );
-$via    = isset( $atom['via'] )     ? $atom['via']      : '';
-
     [
         'facebook'      => [ 'url' => 'http://www.facebook.com/sharer.php?u=' . $url, 'icon' => 'facebook' ], 
         'twitter'       => [ 'url' => 'http://twitter.com/share?url=' . $url . '&text=' . $title . '&via=' . $via, 'icon' => 'twitter' ], 
@@ -390,6 +377,22 @@ $via    = isset( $atom['via'] )     ? $atom['via']      : '';
    ]
 ```
 Optionally, each network supports the 'title' key if it should display a text next to it's icon.
+
+The variables within these values are retrieved from the following code within the atom:
+```php
+if( has_post_thumbnail($postID) ) {
+    $id     = get_post_thumbnail_id( $postID );
+    $image  = wp_get_attachment_image_url( $id, isset( $atom['size'] ) ? $atom['size'] : 'large' );
+} else {
+    $image  = '';
+}
+
+$image  = isset( $atom['image'] )   ? $atom['image']    : $image;
+$source = isset( $atom['source'] )  ? $atom['source']   : get_bloginfo('name');
+$title  = isset( $atom['title'] )   ? $atom['title']    : rawurlencode( get_the_title($postID) );
+$url    = isset( $atom['url'] )     ? $atom['url']      : rawurlencode( get_permalink($postID) );
+$via    = isset( $atom['via'] )     ? $atom['via']      : '';
+```
 
 &nbsp;
 ## Sidebar
