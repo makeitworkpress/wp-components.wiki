@@ -1,6 +1,6 @@
-* Home
-* Common Properties
-* Atoms
+* [Home](https://github.com/makeitworkpress/wp-components/wiki)
+* [Common Properties](https://github.com/makeitworkpress/wp-components/wiki/Common-Properties)
+* [Atoms](https://github.com/makeitworkpress/wp-components/wiki/Atoms)
   * Archive Title
   * Author
   * Breadcrumb
@@ -31,7 +31,7 @@
   * Title
   * Type
   * Video
-* Molecules
+* [Molecules](https://github.com/makeitworkpress/wp-components/wiki/Molecules)
   * Footer
   * Header
   * Post Footer
