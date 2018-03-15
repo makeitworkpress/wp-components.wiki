@@ -14,7 +14,7 @@ The archive title automatically displays a title if it is used within a post, ca
 
 | Property | Type | Description| Default Values |
 | ------------- |-------------|-------------|-----|
-| custom | string | A custom title | '' |
+| custom | string | A custom title | ``''`` |
 | types | array | The default titles for different kind of archives | See below |
 
 ### Default values for types property
@@ -43,14 +43,14 @@ The author element displays a post author box, with a possible image and descrip
 | Property | Type | Description| Default Values |
 | ------------- |-------------|-------------|-----|
 | attributes | array | Custom attributes | See below |
-| avatar | string | The avatar image element for | get_avatar( $post->post_author, 100 ) |
-| description | string | Author Description | get_the_author_meta( 'description' ) |
-| imageFloat | string | The float of the author avatar. Accepts 'none', 'left', 'center', 'right' | 'none'|
-| imageRounded | boolean| If the image should be rounded or not. | true |
-| jobTitle | string | An optional job title for the author | '' |
-| name | string | The name of the author | get_the_author() |
-| prepend | string | A custom string before the author's name | '' |
-| url | string | The url to the author's page | esc_url( get_author_posts_url( $post->post_author ) ) |
+| avatar | string | The avatar image element for | ``get_avatar( $post->post_author, 100 )`` |
+| description | string | Author Description | ``get_the_author_meta( 'description' )`` |
+| imageFloat | string | The float of the author avatar. Accepts 'none', 'left', 'center', 'right' | ``'none'`` |
+| imageRounded | boolean| If the image should be rounded or not. | ``true`` |
+| jobTitle | string | An optional job title for the author | ``''`` |
+| name | string | The name of the author | ``get_the_author()`` |
+| prepend | string | A custom string before the author's name | ``''`` |
+| url | string | The url to the author's page | ``esc_url( get_author_posts_url( $post->post_author ) )`` |
 
 ### Default values for attributes property
 ```php
@@ -68,10 +68,10 @@ The breadcrumbs element displays breadcrumbs for any type of content.
 | Property | Type | Description| Default Values |
 | ------------- |-------------|-------------|-----|
 | attributes | array | Custom attributes | See below |
-| archive| boolean | If a link to the posts archive should be included in a post | false |
-| home| string | The text for the homepage crumb | __('Home', 'components') |
-| seperator| string | The seperator between breadcrumbs | '&rsaquo;'|
-| taxonomy| boolean or string | Adds the posts taxonomy in the breadcrumb. If set to true, takes the first taxonomy. If set to string, assumes that the given string is a taxonomy name. | false |
+| archive| boolean | If a link to the posts archive should be included in a post | ``false`` |
+| home| string | The text for the homepage crumb | ``__('Home', 'components')`` |
+| seperator| string | The seperator between breadcrumbs | ``'&rsaquo;'`` |
+| taxonomy| boolean or string | Adds the posts taxonomy in the breadcrumb. If set to true, takes the first taxonomy. If set to string, assumes that the given string is a taxonomy name. | ``false`` |
 | locations| string | The title values for the different breadcrumb locations | See below |
 
 ### Default values for attributes property
@@ -110,11 +110,11 @@ Displays a button.
 | Property | Type | Description| Default Values |
 | ------------- |-------------|-------------|-----|
 | attributes | array | Custom attributes | See below |
-| iconAfter| string | The icon before the label. Accepts a fontawesome string, such as 'user-o' | '' |
-| iconBefore | string | The icon afterthe label. Accepts a fontawesome string, such as 'user-o' | '' |
-| iconVisible | string | If the icon is visible by default or by hover. Accepts 'standard' or 'hover' | 'standard'|
-| label | string | The button label | '' |
-| size | string | The size of the button. Accepts 'none', 'small', 'large'. An empty size results in the default button. If set to none, renders a button without background, border and padding  | '' |
+| iconAfter| string | The icon before the label. Accepts a fontawesome string, such as 'user-o' | ``''`` |
+| iconBefore | string | The icon afterthe label. Accepts a fontawesome string, such as 'user-o' | ``''`` |
+| iconVisible | string | If the icon is visible by default or by hover. Accepts 'standard' or 'hover' | ``'standard'`` |
+| label | string | The button label | ``''`` |
+| size | string | The size of the button. Accepts 'none', 'small', 'large'. An empty size results in the default button. If set to none, renders a button without background, border and padding  | ``''`` |
 
 ### Default values for the attributes property
 If the key 'href' is set to 'post', it will link to the current post. Otherwise, it accepts a custom url.
@@ -131,7 +131,7 @@ Executes a function using call_user_func. Accepts a the name of a function or a 
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| callback | array or string | The function that should be executed. | '' |
+| callback | array or string | The function that should be executed. | ``''`` |
 
 &nbsp;
 ## Cart
@@ -139,9 +139,9 @@ Displays a woocommerce cart, for use in menu's and pages. Requires the WooCommer
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| cart | boolean | Whether to show the cart's contents or not. | true |
-| collapse | boolean | Whether to collapse the cart by default. A collapsed cart becomes visible by clicking the icon. | true |
-| icon | boolean | Whether to show a shopping icon or not | true |
+| cart | boolean | Whether to show the cart's contents or not. | ``true`` |
+| collapse | boolean | Whether to collapse the cart by default. A collapsed cart becomes visible by clicking the icon. | ``true`` |
+| icon | boolean | Whether to show a shopping icon or not | ``true`` |
 
 &nbsp;
 ## Comments
@@ -149,15 +149,15 @@ Displays a section with a comments form and list of comments, using the comments
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| closed | boolean | If comments are closed. | ! comments_open() |
-| closedText | string | The text when comments are closed | __('Comments are closed.', 'components') |
-| form | string | The comments form | comment_form() |
-| haveComments | int| If there are comments | get_comments_number() |
-| next | string | The text for the next comments page when using comments pagination | '&rsaquo;' |
-| paged | boolean | If comments are paged | get_comment_pages_count() > 1 && get_option( 'page_comments' ) ? true : false |
-| prev | string | The text for the previous comments page when using comments pagination | '&lsaquo;' |
-| seperate | boolean | If comments should be seperated by type | false|
-| template | string | The name of a custom template file | '' |
+| closed | boolean | If comments are closed. | ``! comments_open()`` |
+| closedText | string | The text when comments are closed | ``__('Comments are closed.', 'components')`` |
+| form | string | The comments form | ``comment_form()`` |
+| haveComments | int| If there are comments | ``get_comments_number()`` |
+| next | string | The text for the next comments page when using comments pagination | ``'&rsaquo;'`` |
+| paged | boolean | If comments are paged | ``get_comment_pages_count() > 1 && get_option( 'page_comments' ) ? true : false`` |
+| prev | string | The text for the previous comments page when using comments pagination | ``'&lsaquo;'`` |
+| seperate | boolean | If comments should be seperated by type | ``false`` |
+| template | string | The name of a custom template file | ``''`` |
 | title | string | The title above the comments | See below |
 
 ### Default values for title property
@@ -176,9 +176,9 @@ Displays the content or excerpt for a post
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | attributes | array | Content attributes . | ``['itemprop' => 'text']`` |
-| content | string | A string for displaying custom content | '' |
-| pages | string | Includes the pagination element for multi-page content | wp_link_pages( ['echo' => false] ) |
-| type | string | The type of content, accepts 'content' or 'excerpt' | 'content' |
+| content | string | A string for displaying custom content | ``''`` |
+| pages | string | Includes the pagination element for multi-page content | ``wp_link_pages( ['echo' => false] )`` |
+| type | string | The type of content, accepts 'content' or 'excerpt' | ``'content'`` |
 
 &nbsp;
 ## Copyright
