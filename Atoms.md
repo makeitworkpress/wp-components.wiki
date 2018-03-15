@@ -8,7 +8,7 @@ The second parameter are the properties for the given atom. Properties are alway
 MakeitWorkPress\WP_Components\Build::atom( 'image', ['lazyload' => true] );
 ```
 
-
+&nbsp;
 ## Archive Title
 The archive title automatically displays a title if it is used within a post, category or taxonomy archive. Often, this is in the archive.php, category.php or taxonomy.php theme template file.
 
@@ -36,7 +36,7 @@ The archive title automatically displays a title if it is used within a post, ca
     ]
 ```
 
-
+&nbsp;
 ## Author
 The author element displays a post author box, with a possible image and description.
 
@@ -134,73 +134,92 @@ Displays a woocommerce cart, for use in menu's and pages. Requires the WooCommer
 | collapse | boolean | Whether to collapse the cart by default. A collapsed cart becomes visible by clicking the icon. | true |
 | icon | boolean | Whether to show a shopping icon or not | true |
 
+&nbsp;
 ## Comments
+Displays a section with a comments form and list of comments, using the comments_template function. May be used within posts.
 
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| closed | boolean | If comments are closed. | ! comments_open() |
+| closedText | string | The text when comments are closed | __('Comments are closed.', 'components') |
+| form | string | The comments form | comment_form() |
+| haveComments | int| If there are comments | get_comments_number() |
+| next | string | The text for the next comments page when using comments pagination | '&rsaquo;' |
+| paged | boolean | If comments are paged | get_comment_pages_count() > 1 && get_option( 'page_comments' ) ? true : false |
+| prev | string | The text for the previous comments page when using comments pagination | '&lsaquo;' |
+| seperate | boolean | If comments should be seperated by type | false|
+| template | string | The name of a custom template file | '' |
+| title | string | The title above the comments | sprintf( 
+        _n( 'One Response to %2$s', '%1$s Responses to %2$s', get_comments_number(), 'components' ),
+        number_format_i18n( get_comments_number() ),
+        get_the_title()
+    ) |
 
+&nbsp;
 ## Content
 
-
+&nbsp;
 ## Copyright
 
-
+&nbsp;
 ## Date
 
-
+&nbsp;
 ## Description
 
-
+&nbsp;
 ## Image
 
-
+&nbsp;
 ## Logo
 
-
+&nbsp;
 ## Menu
 
-
+&nbsp;
 ## Meta
 
-
+&nbsp;
 ## Modal
 
-
+&nbsp;
 ## Pagination
 
-
+&nbsp;
 ## Rate
 
-
+&nbsp;
 ## Scroll
 
-
+&nbsp;
 ## Search
 
-
+&nbsp;
 ## Share
 
-
+&nbsp;
 ## Sidebar
 
-
+&nbsp;
 ## Social
 
-
+&nbsp;
 ## String
 
-
+&nbsp;
 ## Tabs
 
-
+&nbsp;
 ## Termlist
 
-
+&nbsp;
 ## Terms
 
-
+&nbsp;
 ## Title
 
-
+&nbsp;
 ## Type
 
-
+&nbsp;
 ## Video
