@@ -36,7 +36,7 @@ MakeitWorkPress\WP_Components\Build::atom( string $name, array $properties, bool
 For example, rendering a lazyloading image molecule is done in the following manner:
 
 ```php
-MakeitWorkPress\WP_Components\Build::molecule( 'image', ['lazyload' => true] );
+MakeitWorkPress\WP_Components\Build::atom( 'image', ['lazyload' => true] );
 ```
 
 ### Rendering a molecule
