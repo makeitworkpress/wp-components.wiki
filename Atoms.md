@@ -116,6 +116,15 @@ Displays a button.
 | label | string | The button label | '' |
 | size | string | The size of the button. Accepts 'none', 'small', 'large'. An empty size results in the default button. If set to none, renders a button without background, border and padding  | '' |
 
+### Default values for the attributes property
+If the key 'href' is set to 'post', it will link to the current post. Otherwise, it accepts a custom url.
+```php
+    'attributes'    => [
+        'href'   => 'post',
+        'target' => '_self'
+    ],
+```
+
 &nbsp;
 ## Callback
 Executes a function using call_user_func. Accepts a the name of a function or a class method in the form of an array [$this, 'method']
@@ -149,14 +158,27 @@ Displays a section with a comments form and list of comments, using the comments
 | prev | string | The text for the previous comments page when using comments pagination | '&lsaquo;' |
 | seperate | boolean | If comments should be seperated by type | false|
 | template | string | The name of a custom template file | '' |
-| title | string | The title above the comments | sprintf( 
+| title | string | The title above the comments | See below |
+
+### Default values for title property
+```php
+sprintf( 
         _n( 'One Response to %2$s', '%1$s Responses to %2$s', get_comments_number(), 'components' ),
         number_format_i18n( get_comments_number() ),
         get_the_title()
-    ) |
+)
+```
 
 &nbsp;
 ## Content
+Displays the content or excerpt for a post
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | Content attributes . | ``['itemprop' => 'text']`` |
+| content | string | A string for displaying custom content | '' |
+| pages | string | Includes the pagination element for multi-page content | wp_link_pages( ['echo' => false] ) |
+| type | string | The type of content, accepts 'content' or 'excerpt' | 'content' |
 
 &nbsp;
 ## Copyright
