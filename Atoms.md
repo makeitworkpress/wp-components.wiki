@@ -415,7 +415,7 @@ Displays a selection of social icons, linking to social profiles
 | urls | array | The urls to profiles, in the format 'network' => 'url', e.g. ['facebook' => 'http://www.facebook.com/profile/'] | ``[]`` |
 | titles | array | Optional titles, displayed next to the icons, in the format 'network' => 'title', e.g. ['facebook' => 'Facebook']  | ``[]`` |
 
-## Default values for the icons property
+### Default values for the icons property
 ```php
     [
         'email'         => 'envelope', 
