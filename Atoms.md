@@ -310,12 +310,85 @@ The rating component stores it value in the components_rating meta field and the
 
 &nbsp;
 ## Scroll
+Renders a scroll button that moves away from it's parent element, or scrolls to top
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| icon | string | By default, a mouse icon is displayed. Use this to display a custom font-awesome icon, for example 'angle-down' | ``''`` |
+| top | boolean | If set to true, this element scrolls to top | ``false`` |
 
 &nbsp;
 ## Search
+Displays a search field, which optionally may haeve ajax powered search
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | The custom attributes for the search atom | See below |
+| ajax | boolean | Enables the ajax search action | ``false`` |
+| all | string | The string for searching through all results | ``__('View all search results', 'components')`` |
+| collapse | boolean | If set to true, only shows a search icon that opens a form upon click | ``false`` |
+| form | string | The searchform | ``get_search_form(false)`` |
+| link | string | The link to the search page | ``esc_url( get_search_link('') )`` |
+
+### Default values for attributes property
+The data attributes are used to define how the ajax search is performed.
+```php
+    'data' => [
+            'appear'    => 'bottom', // Determines from which direction posts apear, using scroll-reveal. Accepts bottom, top, left or right
+            'delay'     => 300,      // Delay to start searching after typing
+            'length'    => 3,        // The length of the search string to start querying with ajax
+            'none'      => __('Bummer! No results found', 'components'), // The text when there are no results
+            'number'    => 5         // The amount of posts to query with ajax   
+    ]
+```
 
 &nbsp;
 ## Share
+Displays a set of sharing buttons
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| colorBackground | boolean | If the sharing buttons should have a background | ``true`` |
+| enabled | array | The networks that are enabled | ``[ 'facebook', 'twitter', 'linkedin', 'google-plus', 'pinterest', 'reddit', 'stumbleupon', 'pocket', 'whatsapp' ]`` |
+| fixed | boolean | If the shared icons should be fixed to the left of the screen | ``false`` |
+| share | string | The label at the beginning of the sharing icons | ``__('Share:', 'wp-components')`` |
+| networks | array | How the sharing buttons are build up | See below |
+
+###Default values for the networks property
+The default sharing links are set-up with the networks attribute, and they get their sources from the following code
+
+```php
+if( has_post_thumbnail($postID) ) {
+    $id     = get_post_thumbnail_id( $postID );
+    $image  = wp_get_attachment_image_url( $id, isset( $atom['size'] ) ? $atom['size'] : 'large' );
+} else {
+    $image  = '';
+}
+
+$image  = isset( $atom['image'] )   ? $atom['image']    : $image;
+$source = isset( $atom['source'] )  ? $atom['source']   : get_bloginfo('name');
+$title  = isset( $atom['title'] )   ? $atom['title']    : rawurlencode( get_the_title($postID) );
+$url    = isset( $atom['url'] )     ? $atom['url']      : rawurlencode( get_permalink($postID) );
+$via    = isset( $atom['via'] )     ? $atom['via']      : '';
+
+    [
+        'facebook'      => [ 'url' => 'http://www.facebook.com/sharer.php?u=' . $url, 'icon' => 'facebook' ], 
+        'twitter'       => [ 'url' => 'http://twitter.com/share?url=' . $url . '&text=' . $title . '&via=' . $via, 'icon' => 'twitter' ], 
+        'linkedin'      => [
+            'url'   => 'http://www.linkedin.com/shareArticle?mini=true&url=' . $url . '&title=' . $title . '&source=' . $source, 
+            'icon'  => 'linkedin'
+        ], 
+        'google-plus'   => [ 'url' => 'https://plus.google.com/share?url=' . $url, 'icon' => 'google-plus' ], 
+        'pinterest'     => [
+            'url'   => 'http://pinterest.com/pin/create/button/?url=' . $url . '&description=' . $title . '&media=' . $image, 
+            'icon'  => 'pinterest'
+        ], 
+        'reddit'        => [ 'url' => 'http://www.reddit.com/submit?url=' . $url . '&title=' . $title, 'icon' => 'reddit-alien' ], 
+        'stumbleupon'   => [ 'url' => 'http://stumbleupon.com/submit?url=' . $url . '&title=' . $title, 'icon' => 'stumbleupon' ],
+        'pocket'        => [ 'url' => 'https://getpocket.com/edit.php?url=' . $url, 'icon' => 'get-pocket' ],
+        'whatsapp'      => [ 'url' => 'whatsapp://send?text=' . $title . ' ' . $url, 'icon' => 'whatsapp' ]
+   ]
+```
 
 &nbsp;
 ## Sidebar
