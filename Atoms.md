@@ -31,11 +31,12 @@ The archive title automatically displays a title if it is used within a post, ca
         ),  
         'tag'       => sprintf( __( 'Posts tagged: %s', 'mt' ) , '<span>' . single_tag_title( '', false ) . '</span>' ),
         'tax'       => single_term_title( '', false ),
-        'year'      => sprintf( __( 'Yearly Archives: <span>%s</span>', 'mt' ), get_the_date('Y') ),    
+        'year'      => sprintf( __( 'Yearly Archives: <span>%s</span>', 'mt' ), get_the_date('Y') )   
     ]
 ```
 
 ## Author
+The author element displays a post author box, with a possible image and description.
 
 | Property | Type | Description| Default Values |
 | ------------- |-------------|-------------|-----|
@@ -49,7 +50,55 @@ The archive title automatically displays a title if it is used within a post, ca
 | prepend | string | A custom string before the author's name | '' |
 | url | string | The url to the author's page | esc_url( get_author_posts_url( $post->post_author ) ) |
 
+### Default values for attributes property
+```php
+    [
+        'itemprop'  => 'author',
+        'itemscope' => 'itemscope',
+        'itemtype'  => 'http://schema.org/Person'    
+    ]
+```
+
 ## Breadcrumbs
+The breadcrumbs element displays breadcrumbs for any type of content.
+
+| Property | Type | Description| Default Values |
+| ------------- |-------------|-------------|-----|
+| attributes | array | Custom attributes | See below |
+| archive| If a link to the posts archive should be included in a post | The avatar image element for | false |
+| home| string | The text for the homepage crumb | __('Home', 'components') |
+| seperator| string | The seperator between breadcrumbs | '&rsaquo;'|
+| taxonomy| boolean or string | Adds the posts taxonomy in the breadcrumb. If set to true, takes the first taxonomy. If set to string, assumes that the given string is a taxonomy name. | false |
+| locations| string | The title values for the different breadcrumb locations | See below |
+
+### Default values for attributes property
+
+```php
+    [
+        'itemscope' => 'itemscope',
+        'itemtype'  => 'http://schema.org/Breadcrumb'
+    ]
+```
+
+### Default values for locations property
+The locations property indicates the titles that are used for the given location. For example, the breadcrumb at the 404 page is in this case: Home > 404
+
+```php
+    [           
+        '404'       => __('404', 'components'),
+        'archive'   => isset(get_queried_object()->labels->name) ? get_queried_object()->labels->name : '',
+        'author'    => '',
+        'category'  => single_cat_title( '', false),
+        'day'       => get_the_date(),
+        'month'     => get_the_date('F Y'),
+        'page'      => get_the_title(),
+        'search'    => sprintf( __('Search Results: %s', 'components'), urldecode(get_query_var('s')) ), 
+        'single'    => get_the_title(),
+        'tag'       => single_tag_title( '', false ),
+        'tax'       => single_term_title( '', false ), 
+        'year'      => get_the_date('Y')
+    ]
+```
 
 ## Button
 
