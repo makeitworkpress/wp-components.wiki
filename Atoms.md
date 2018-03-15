@@ -61,7 +61,7 @@ The author element displays a post author box, with a possible image and descrip
     ]
 ```
 
-
+&nbsp;
 ## Breadcrumbs
 The breadcrumbs element displays breadcrumbs for any type of content.
 
@@ -103,7 +103,7 @@ The locations property indicates the titles that are used for the given location
     ]
 ```
 
-
+&nbsp;
 ## Button
 Displays a button.
 
@@ -116,7 +116,7 @@ Displays a button.
 | label | string | The button label | '' |
 | size | string | The size of the button. Accepts 'none', 'small', 'large'. An empty size results in the default button. If set to none, renders a button without background, border and padding  | '' |
 
-
+&nbsp;
 ## Callback
 Executes a function using call_user_func. Accepts a the name of a function or a class method in the form of an array [$this, 'method']
 
@@ -124,7 +124,7 @@ Executes a function using call_user_func. Accepts a the name of a function or a 
 | -------------|-------------|-------------|-----|
 | callback | array or string | The function that should be executed. | '' |
 
-
+&nbsp;
 ## Cart
 Displays a woocommerce cart, for use in menu's and pages. Requires the WooCommerce Plugin to function.
 
