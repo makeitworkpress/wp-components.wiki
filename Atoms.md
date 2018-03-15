@@ -13,7 +13,7 @@ MakeitWorkPress\WP_Components\Build::atom( 'image', ['lazyload' => true] );
 The archive title automatically displays a title if it is used within a post, category or taxonomy archive. Often, this is in the archive.php, category.php or taxonomy.php theme template file.
 
 | Property | Type | Description| Default Values |
-| ------------- |-------------|-------------|-----|
+| -------------|-------------|-------------|-----|
 | custom | string | A custom title | ``''`` |
 | types | array | The default titles for different kind of archives | See below |
 
@@ -175,25 +175,58 @@ Displays the content or excerpt for a post
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| attributes | array | Content attributes . | ``['itemprop' => 'text']`` |
+| attributes | array | Custom content attributes | ``['itemprop' => 'text']`` |
 | content | string | A string for displaying custom content | ``''`` |
 | pages | string | Includes the pagination element for multi-page content | ``wp_link_pages( ['echo' => false] )`` |
 | type | string | The type of content, accepts 'content' or 'excerpt' | ``'content'`` |
 
 &nbsp;
 ## Copyright
+Displays a copyright element, properly formatted with rich snippets.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| copyright| string | The copyright symbol | ``'©'`` |
+| date| string | The copyright date | ``date('Y')`` |
+| itemtype | string | The default itemtype for the copyrightHolder | ``'http://schema.org/Organization'`` |
+| name| string | The name of the copyright holder | ``''`` |
 
 &nbsp;
 ## Date
+Displays a date in a time element.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | Custom attributes for date | ``['datetime' => get_the_date('c'), 'itemprop' => 'datePublished']`` |
+| date | string | The displayed date | ``get_the_date()`` |
+| icon | string | Optional icon before the date | ``''`` |
 
 &nbsp;
 ## Description
+Displays a description
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | Custom attributes for description | ``['itemprop' => 'description']`` |
+| description | string | The actual description | ``''`` |
+| tag | string | The html tag used for displaying the description | ``'p'`` |
 
 &nbsp;
 ## Image
+Displays an image wrapped in a figure element
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| enlarge | boolean | Whether the image should be enlarged on hover or not. | ``false`` |
+| image | string or int | Accepts a complete <img> tag, an integer to an attachment ID or a custom string. If set to a custom string, it will look for the image id in a meta key equal to that string | ``''`` |
+| lazyload | boolean | If the image should be lazyloaded | ``false`` |
+| link | boolean | Accepts any url, linking the image. If set to post, gets the link of the current post. | ``''`` |
+| post | boolean | Passes a post id. Can be used if the permalink does not work | ``''`` |
+| size | boolean | The image size to load | ``'large'`` |
 
 &nbsp;
 ## Logo
+Displays a logo with accompanying rich snippets.
 
 &nbsp;
 ## Menu
