@@ -8,6 +8,7 @@ The second parameter are the properties for the given atom. Properties are alway
 MakeitWorkPress\WP_Components\Build::atom( 'image', ['lazyload' => true] );
 ```
 
+
 ## Archive Title
 The archive title automatically displays a title if it is used within a post, category or taxonomy archive. Often, this is in the archive.php, category.php or taxonomy.php theme template file.
 
@@ -35,6 +36,7 @@ The archive title automatically displays a title if it is used within a post, ca
     ]
 ```
 
+
 ## Author
 The author element displays a post author box, with a possible image and description.
 
@@ -59,13 +61,14 @@ The author element displays a post author box, with a possible image and descrip
     ]
 ```
 
+
 ## Breadcrumbs
 The breadcrumbs element displays breadcrumbs for any type of content.
 
 | Property | Type | Description| Default Values |
 | ------------- |-------------|-------------|-----|
 | attributes | array | Custom attributes | See below |
-| archive| If a link to the posts archive should be included in a post | The avatar image element for | false |
+| archive| boolean | If a link to the posts archive should be included in a post | false |
 | home| string | The text for the homepage crumb | __('Home', 'components') |
 | seperator| string | The seperator between breadcrumbs | '&rsaquo;'|
 | taxonomy| boolean or string | Adds the posts taxonomy in the breadcrumb. If set to true, takes the first taxonomy. If set to string, assumes that the given string is a taxonomy name. | false |
@@ -100,56 +103,104 @@ The locations property indicates the titles that are used for the given location
     ]
 ```
 
+
 ## Button
+Displays a button.
+
+| Property | Type | Description| Default Values |
+| ------------- |-------------|-------------|-----|
+| attributes | array | Custom attributes | See below |
+| iconAfter| string | The icon before the label. Accepts a fontawesome string, such as 'user-o' | '' |
+| iconBefore | string | The icon afterthe label. Accepts a fontawesome string, such as 'user-o' | '' |
+| iconVisible | string | If the icon is visible by default or by hover. Accepts 'standard' or 'hover' | 'standard'|
+| label | string | The button label | '' |
+| size | string | The size of the button. Accepts 'none', 'small', 'large'. An empty size results in the default button. If set to none, renders a button without background, border and padding  | '' |
+
 
 ## Callback
+Executes a function using call_user_func. Accepts a the name of a function or a class method in the form of an array [$this, 'method']
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| callback | array or string | The function that should be executed. | '' |
+
 
 ## Cart
+Displays a woocommerce cart, for use in menu's and pages. Requires the WooCommerce Plugin to function.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| cart | boolean | Whether to show the cart's contents or not. | true |
+| collapse | boolean | Whether to collapse the cart by default. A collapsed cart becomes visible by clicking the icon. | true |
+| icon | boolean | Whether to show a shopping icon or not | true |
 
 ## Comments
 
+
 ## Content
+
 
 ## Copyright
 
+
 ## Date
+
 
 ## Description
 
+
 ## Image
+
 
 ## Logo
 
+
 ## Menu
+
 
 ## Meta
 
+
 ## Modal
+
 
 ## Pagination
 
+
 ## Rate
+
 
 ## Scroll
 
+
 ## Search
+
 
 ## Share
 
+
 ## Sidebar
+
 
 ## Social
 
+
 ## String
+
 
 ## Tabs
 
+
 ## Termlist
+
 
 ## Terms
 
+
 ## Title
 
+
 ## Type
+
 
 ## Video
