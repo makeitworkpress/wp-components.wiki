@@ -1,40 +1,40 @@
 * [Home](https://github.com/makeitworkpress/wp-components/wiki)
 * [Common Properties](https://github.com/makeitworkpress/wp-components/wiki/Common-Properties)
 * [Atoms](https://github.com/makeitworkpress/wp-components/wiki/Atoms)
-  * Archive Title
-  * Author
-  * Breadcrumb
-  * Button
-  * Callback
-  * Cart
-  * Comments
-  * Content
-  * Copyright
-  * Date
-  * Description
-  * Image
-  * Logo
-  * Menu
-  * Meta
-  * Modal
-  * Pagination
-  * Rate
-  * Scroll
-  * Search
-  * Share
-  * Sidebar
-  * Social
-  * String
-  * Tabs
-  * Termlist
-  * Terms
-  * Title
-  * Type
-  * Video
+  * [Archive Title](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#archive-title)
+  * [Author](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#author)
+  * [Breadcrumbs](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#breadcrumbs)
+  * [Button](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#button)
+  * [Callback](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#callback)
+  * [Cart](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#cart)
+  * [Comments](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#comments)
+  * [Content](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#content)
+  * [Copyright](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#copyright)
+  * [Date](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#date)
+  * [Description](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#description)
+  * [Image](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#image)
+  * [Logo](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#logo)
+  * [Menu](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#menu)
+  * [Meta](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#meta)
+  * [Modal](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#modal)
+  * [Pagination](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#pagination)
+  * [Rate](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#rate)
+  * [Scroll](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#scroll)
+  * [Search](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#search)
+  * [Share](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#share)
+  * [Sidebar](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#sidebar)
+  * [Social](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#social)
+  * [String](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#string)
+  * [Tabs](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#tabs)
+  * [Termlist](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#termlist)
+  * [Terms](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#terms)
+  * [Title](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#title)
+  * [Type](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#type)
+  * [Video](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#video)
 * [Molecules](https://github.com/makeitworkpress/wp-components/wiki/Molecules)
-  * Footer
-  * Header
-  * Post Footer
-  * Post Header
-  * Posts
-  * Slider
+  * [Footer](https://github.com/makeitworkpress/wp-components/wiki/Molecules#footer)
+  * [Header](https://github.com/makeitworkpress/wp-components/wiki/Molecules#header)
+  * [Post Footer](https://github.com/makeitworkpress/wp-components/wiki/Molecules#post-footer)
+  * [Post Header](https://github.com/makeitworkpress/wp-components/wiki/Molecules#post-header)
+  * [Posts](https://github.com/makeitworkpress/wp-components/wiki/Molecules#posts)
+  * [Slider](https://github.com/makeitworkpress/wp-components/wiki/Molecules#slider)
