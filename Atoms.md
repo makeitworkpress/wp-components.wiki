@@ -354,8 +354,8 @@ Displays a set of sharing buttons
 | share | string | The label at the beginning of the sharing icons | ``__('Share:', 'wp-components')`` |
 | networks | array | How the sharing buttons are build up | See below |
 
-###Default values for the networks property
-The default sharing links are set-up with the networks attribute, and they get their sources from the following code
+### Default values for the networks property
+The default sharing links are set-up with the networks attribute, and they get their sources from the following code:
 
 ```php
 if( has_post_thumbnail($postID) ) {
@@ -389,12 +389,48 @@ $via    = isset( $atom['via'] )     ? $atom['via']      : '';
         'whatsapp'      => [ 'url' => 'whatsapp://send?text=' . $title . ' ' . $url, 'icon' => 'whatsapp' ]
    ]
 ```
+Optionally, each network supports the 'title' key if it should display a text next to it's icon.
 
 &nbsp;
 ## Sidebar
+Displays a sidebar
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | The custom attributes for a sidebar | ``['itemscope' => 'itemscope', 'itemtype' => 'http://www.schema.org/WPSideBar']`` |
+| sidebars | array | An array with the sidebar names as values | ``[]`` |
+
 
 &nbsp;
 ## Social
+Displays a selection of social icons, linking to social profiles
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| colorBackground| boolean | If the icons should have a background | ``true`` |
+| icons | array | The default font awesome icons for each network | See below |
+| urls | array | The urls to profiles, in the format 'network' => 'url', e.g. ['facebook' => 'http://www.facebook.com/profile/'] | ``[]`` |
+| titles | array | Optional titles, displayed next to the icons, in the format 'network' => 'title', e.g. ['facebook' => 'Facebook']  | ``[]`` |
+
+## Default values for the icons property
+```php
+    [
+        'email'         => 'envelope', 
+        'telephone'     => 'phone', 
+        'facebook'      => 'facebook', 
+        'instagram'     => 'instagram', 
+        'twitter'       => 'twitter', 
+        'linkedin'      => 'linkedin', 
+        'google-plus'   => 'google-plus', 
+        'youtube'       => 'youtube-play', 
+        'pinterest'     => 'pinterest', 
+        'dribbble'      => 'dribbble',
+        'behance'       => 'behance',
+        'reddit'        => 'reddit-alien', 
+        'stumbleupon'   => 'stumbleupon',
+        'whatsapp'      => 'whatsapp'
+    ]
+```
 
 &nbsp;
 ## String
