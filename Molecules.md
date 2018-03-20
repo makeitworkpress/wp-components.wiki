@@ -52,7 +52,7 @@ Displays a site footer, usually the bottom part of a website. The footer consist
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | attributes | array | The custom properties for the footer | ``['itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPFooter']`` |
-| atoms | boolean or array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``false`` |
+| atoms | array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | container | boolean | Whether the footer's content should be contained inside a container of be full-width | ``true`` |
 | sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. Also see the example below. | ``[]`` |
 
@@ -82,7 +82,7 @@ MakeitWorkPress\WP_Components\Build::molecule(
 ```
 
 &nbsp;
-##Header
+## Header
 Displays a site header
 
 | Property | Type | Description| Default Values |
@@ -97,7 +97,7 @@ Displays a site header
 | transparent | boolean | Whether the header should be transparent or not. | ``false`` |
 
 &nbsp;
-##Post Footer
+## Post Footer
 Displays the footer within a post article
 
 | Property | Type | Description| Default Values |
@@ -106,11 +106,155 @@ Displays the footer within a post article
 | container | boolean | Whether the post footer's content should be contained inside a container of be full-width | ``true`` |
 
 &nbsp;
-##Post Header
+## Post Header
 Displays the header within a post article
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| atoms | boolean or array | The atoms displayed in the post header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``['title' => ['atom' => 'title', 'properties' => ['tag' => 'h1', 'attributes' => ['class' => 'entry-title']]]]`` |
+| atoms | array | The atoms displayed in the post header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``['title' => ['atom' => 'title', 'properties' => ['tag' => 'h1', 'attributes' => ['class' => 'entry-title']]]]`` |
 | container | boolean | Whether the post headers's content should be contained inside a container of be full-width | ``true`` |
 | scroll | boolean | Whether to show a scroll down button at the bottom of the post header or not | ``false`` |
+
+&nbsp;
+## Posts
+Display a grid or list of posts
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| ajax | boolean | Whether to load paginated posts through ajax or not. | ``true`` |
+| attributes | array | The custom attributes for posts. | See below |
+| infinite | boolean | Whether to load consecutive post pages through infite scrolling or not | ``false`` |
+| pagination | array | The arguments for the pagination atom. | ``['type' => 'numbers']`` |
+| postProperties | array | The properties for each post in the grid. | See below |
+| query | object | A WP_Query object containing the wanted posts | ``''`` |
+| queryArgs | array | The arguments for quering a post, based upon the WP_Query class | ``[]`` |
+| view | string | The style of the grids. Accepts list, grid or a custom class | ``'list'`` |
+| wrapper | string | Custom class for the wrapper around posts | ``''`` |
+
+### Default values for the attributes property
+The following values are the default values for the attributes property
+
+```php
+[
+    'data'      => ['id' => 'molecule-posts'],  // Used to match requests for ajax. Should be unique
+    'itemscope' => 'itemscope',             
+    'itemtype'  => 'http://schema.org/Blog' 
+]
+```
+
+### Default values for the postProperties property
+The following values are the default values for the postProperties property. This property determines how each of the posts looks like in the grid.
+
+```php
+[
+    // The attributes for each post
+    'attributes'    => [
+            'itemprop'  => 'blogPost',
+            'itemscope' => 'itemscope',
+            'itemtype'  => 'http://schema.org/BlogPosting'            
+    ],
+    // Indicates if we put author and other schema.org data within a blog bost
+    'blogScheme'    => true,                            
+    // Accepts a set of atoms for within the content
+    'contentAtoms'  => [
+        'content' => [ 
+            'atom'          => 'content', 
+            'properties'    => ['type' => 'excerpt'] 
+        ]
+    ],   
+    // Accepts a set of atoms for use in the post footer     
+    'footerAtoms'   => [                              
+            'button' => [
+                'atom'          => 'button', 
+                'properties'    => ['float' => 'right', 'label' => __('View post', 'components'), 'link' => 'post', 'size' => 'small'] 
+            ]
+    ],  
+    // The default grid. Accepts 'full', 'half', 'third', 'fourth', 'fifth' or an array with a pattern of these
+    'grid' => '',    
+     // Accepts a set of atoms for use in the post header    
+    'headerAtoms'   => [                              
+        'title' => [
+            'atom'          => 'title', 
+            'properties'    => ['attributes' => ['itemprop' => 'name headline', 'class' => 'entry-title'], 'tag' => 'h2', 'link' => 'post' ] 
+       ] 
+   ],  
+   // The post image  
+   'image'         => [ 'link' => 'post', 'size' => 'medium', 'enlarge' => true ],   
+    // The logo that is used in microschemes and rich snippets 
+   'logo'          => 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 
+   // The name of the organization that is used in microschemes and rich snippets
+   'organization'  => get_bloginfo('name')
+]
+```
+
+&nbsp;
+## Slider
+Displays a jQuery flexslider withc ustom slidecontent
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | The custom attributes for posts. | ``['data' => ['id' => uniqid()]]`` |
+| options | array | Whether to load consecutive post pages through infite scrolling or not | See below  |
+| scroll | boolean | Adds a scrollbutton to the bottom of the slider. | ``false`` |
+| slides | array | The actual slides, an array with video, image, atoms and attributes keys. See example below. | ``[]`` |
+| thumbnailSize | string | The default size for thumbnails, such as 'thumbnail'. If set, thumbnail navigation is added to the slides. Slides should have an image in the form of attachment ids. | ``''`` |
+
+### Default values for the options property
+This are the default values for the options property. These option reflect the properties as they are [supported by Flexslider](https://github.com/woocommerce/FlexSlider/wiki/FlexSlider-Properties)
+
+```php
+[
+    'animation'         => 'fade',      // Type of animation
+    'animationSpeed'    => 500,         // Speed of animation
+    'nextText'          => '<i class="fa fa-angle-right"></i>',  // Next indicator 
+    'prevText'          => '<i class="fa fa-angle-left"></i>',  // Prev indicator
+    'slideshowSpeed'    => 5000 ,       // Speed of slideshow
+    'smoothHeight'      => false        // Smoothes the height
+]
+```
+
+### Example for rendering a usual slider
+This example renders a slider with three slides, once with an image and a white background, one with a video and one with a description and button atom
+```php
+    MakeitWorkPress\WP_Components\Build::molecule( 
+        'slider',
+        [
+            'slides' => [
+                 'slider_one' => [
+                     'attributes' => ['background' => '#FFFFFF', 'class' => 'slider-one'], 
+                     'image'      => ['image' => 71] // These can be the properties for an image atom
+                 ],
+                 'slider_two' => [
+                     'video'      => ['video' => 'http://v.io/v.mp4'] // These can be the propertyies for a video atom
+                 ],
+                 'slider_three' => [
+                     'attributes' => ['background' => '#FFFFFF', 'class' => 'slider-three'], 
+                     'atoms'      => [
+                          'description' => ['atom' => 'description', 'properties' => ['description' => 'Description']]
+                          'button'      => ['atom' => 'button', 'properties' => ['label' => 'Label']]
+                     ] 
+                 ]
+            ]
+        ]
+    );
+```
+
+### Example for rendering a slider with thumbnails
+The following shows a slider with two large images and thumbnail navigation. This navigation has the same images, but in thumbnail size.
+
+```php
+    MakeitWorkPress\WP_Components\Build::molecule( 
+        'slider',
+        [
+            'slides' => [
+                 'slider_one' => [
+                     'image'      => ['image' => 71, 'size' => 'large'] // These can be the properties for an image atom
+                 ],
+                 'slider_two' => [
+                     'image'      => ['image' => 71, 'size' => 'large'] // These can be the properties for an image atom
+                 ],
+            ],
+            'thumbnailSize' => 'thumbnail'
+        ]
+    );
+```
