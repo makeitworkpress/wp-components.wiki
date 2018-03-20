@@ -1,11 +1,16 @@
+An atom is the lowest level component, such as a post title, sharing buttons or list of terms.
+
 Each atom has unique properties, besides the [common properties](https://github.com/makeitworkpress/wp-components/wiki/Common-Properties) you may give to each atom or molecule. These are listed here. These properties also have default values.
 
+### Rendering an Atom
 A set of properties is defined while rendering an atom in the following way:
 ```php
 MakeitWorkPress\WP_Components\Build::atom( string $atomname, array $properties );
 ```
 
-The second parameter is the properties for the given atom. Properties are always in the form of an array. The following gives an example for rendering an image, whose attachment ID is 71.
+The second parameter is the properties for the given atom. Properties are always in the form of an array. 
+
+The following gives an example for rendering an image, whose attachment ID is 71.
 
 ```php
 MakeitWorkPress\WP_Components\Build::atom( 'image', ['image' => 71, 'lazyload' => true] );
