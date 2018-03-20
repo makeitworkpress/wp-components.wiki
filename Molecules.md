@@ -43,4 +43,38 @@ If a molecule supports to render atoms, they are often a property of that molecu
     'key_for_atom' => ['atom' => string $atomname, 'properties' => array $atomproperties]
 ]
 ```
-To see this in action, please look to the example of the side header before.
+To see this in action, please look to the example of the site header before.
+
+## Footer
+Displays a site footer, usually the bottom part of a website. The footer consists of one section which may display sidebar, and a lower socket section with can contain several atoms.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | The custom properties for the footer | ``['itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPFooter']`` |
+| atoms | boolean or array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule) | false |
+| sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. Also see the example below. | ``[]`` |
+
+### Example of rendering a footer
+The following displays a footer with two sidebars and a socket with a copyright message floating left and a menu floating right.
+
+```php
+MakeitWorkPress\WP_Components\Build::molecule( 
+    'footer', 
+    [
+         'atoms' => [
+              'copyright' => [
+                  'atom'       => 'copyright', 
+                  'properties' => ['float' => 'left', 'name'  => 'Organization Name']
+              ],
+              'menu' => [
+                  'atom' => 'menu', 
+                  'properties' => ['args' => ['theme_location' => 'footer'], 'float' => 'right']
+              ]
+         ], 
+         'sidebars' => [
+             'footer_one' => 'components-half-grid',
+             'footer_two' => 'components-half-grid' 
+         ]
+    ] 
+);
+```
