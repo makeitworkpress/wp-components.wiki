@@ -72,9 +72,9 @@ The breadcrumbs element displays breadcrumbs for any type of content.
 | ------------- |-------------|-------------|-----|
 | attributes | array | Custom attributes | See below |
 | archive| boolean | If a link to the posts archive should be included in a post | ``false`` |
-| home| string | The text for the homepage crumb | ``__('Home', 'components')`` |
-| seperator| string | The seperator between breadcrumbs | ``'&rsaquo;'`` |
-| taxonomy| boolean or string | Adds the posts taxonomy in the breadcrumb. If set to true, takes the first taxonomy. If set to string, assumes that the given string is a taxonomy name. | ``false`` |
+| home | string | The text for the homepage crumb | ``__('Home', 'components')`` |
+| seperator | string | The seperator between breadcrumbs | ``'&rsaquo;'`` |
+| taxonomy | boolean or string | Adds the posts taxonomy in the breadcrumb. If set to true, takes the first taxonomy. If set to string, assumes that the given string is a taxonomy name. | ``false`` |
 | locations| string | The title values for the different breadcrumb locations | See below |
 
 ### Default values for attributes property
@@ -130,7 +130,7 @@ If the key 'href' is set to 'post', it will link to the current post. Otherwise,
 
 &nbsp;
 ## Callback
-Executes a function using call_user_func. Accepts a the name of a function or a class method in the form of an array [$this, 'method']
+Executes a function using call_user_func. Accepts the name of a function or a class method in the form of an array [$this, 'method']
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
@@ -138,7 +138,7 @@ Executes a function using call_user_func. Accepts a the name of a function or a 
 
 &nbsp;
 ## Cart
-Displays a woocommerce cart, for use in menu's and pages. Requires the WooCommerce Plugin to function.
+Displays a WooCommerce cart, for use in menus and pages. Requires the WooCommerce Plugin to function.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
@@ -174,7 +174,7 @@ sprintf(
 
 &nbsp;
 ## Content
-Displays the content or excerpt for a post
+Displays the content or excerpt from a post
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
@@ -266,7 +266,7 @@ Displays the values from a custom meta field
 | -------------|-------------|-------------|-----|
 | after | string | A string echoed after the meta information | ``''`` |
 | before | string | A string echoed before the meta information | ``''`` |
-| key | string | The key for the custom meta field . | ``''`` |
+| key | string | The key for the custom meta field. | ``''`` |
 | id | int | Passes a post id. | ``get_the_ID()`` |
 | meta | string | An optional string with meta information | ``''`` |
 
@@ -296,7 +296,7 @@ Displays a pagination element for use in archives, grids and single posts
 &nbsp;
 ## Rate
 Displays a component with a certain rating value displayed by stars, which may optionally be influenced by visitors.
-The rating component stores it value in the components_rating meta field and the rating count in components_rating_count by default. These fields are also used for ajax-powered ratings.
+The rating component stores it values in the components_rating meta field and the rating count in components_rating_count by default. These fields are also used for ajax-powered ratings.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
@@ -313,16 +313,16 @@ The rating component stores it value in the components_rating meta field and the
 
 &nbsp;
 ## Scroll
-Renders a scroll button that moves away from it's parent element, or scrolls to top
+Renders a scroll button that moves away from its parent element, or scrolls to the top
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| icon | string | By default, a mouse icon is displayed. Use this to display a custom font-awesome icon, for example 'angle-down' | ``''`` |
+| icon | string | By default, a mouse icon is displayed. Use this to display a custom font-awesome icon, for example, 'angle-down' | ``''`` |
 | top | boolean | If set to true, this element scrolls to top | ``false`` |
 
 &nbsp;
 ## Search
-Displays a search field, which optionally may haeve ajax powered search
+Displays a search field, which optionally may have ajax powered search
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
@@ -440,21 +440,115 @@ Displays a selection of social icons, linking to social profiles
 
 &nbsp;
 ## String
+Echoes a string
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| string | string | The string you want to echo | ``''`` |
 
 &nbsp;
 ## Tabs
+Displays a tabs component.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| position | string | The position of the tabs, either top, right or left | ``'top'`` |
+| tabs | array | The different tabs, with keys as ids and an array with content, icon (as a Font Awesome string), link and title as keys | ``[]`` |
+
+### Example
+This example clarifies how tabs can be set-up.
+
+```php
+MakeitWorkPress\WP_Components\Build::atom( 'tabs', [
+    'position' => 'left',
+    'tab'      => [
+        'tab_one' => [
+            'content' => '<div>' . __('Some Content', 'textdomain') . '</div>', // The content of the tab 
+            'icon'    => 'user', // The icon in the tab, in this case the user icon
+            'title'   => __('Profile', 'textdomain') // The title of the tab
+         ],
+        'tab_two' => [
+            'icon'    => 'sign-out', // The icon in the tab, in this case the sign-out icon
+            'link'    => 'https://www.domain.com/signout/' // This tab will not have content but lead the given url.
+            'title'   => __('Sign Out', 'textdomain') // The title of the tab
+         ],
+    ]
+] )
+```
 
 &nbsp;
 ## Termlist
+Displays a list of terms associated with a certain post.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| id | int | The post ID for the termlist | ``get_the_ID()`` |
+| taxonomies | array | The taxonomies to load the termlist for. See the example for the format. If this value is empty, it will automatically load the terms for each taxonomy associated with a post | ``[]`` |
+
+### Example
+This example shows how taxonomies may be defined.
+
+```php
+MakeitWorkPress\WP_Components\Build::atom( 'tabs', [
+    'id'           => 6, // The post ID is going to be 6
+    'taxonomies'   => [
+        // We display terms from the category taxonomy
+        'category' => [
+            'after'   => '', // Custom content after the terms
+            'before'  => '', // Custom content before the terms
+            'icon'    => 'folder' // The icon in front of the terms
+            'seperator' => ',' // The category terms are seperated by comma
+         ],
+        // And we display terms from the post_tag taxonomy
+        'post_tag' => [
+            'after'   => '', // Custom content after the terms
+            'before'  => '', // Custom content before the terms
+            'icon'    => 'tags' // The icon in front of the terms
+            'seperator' => ',' // The tags are seperated by comma
+         ],
+    ]
+] )
+```
 
 &nbsp;
 ## Terms
+Displays terms from a given taxonomy, either styled normally or as buttons. Each term displayed will link to it's term archive and have a data-id attribute returning the term id. By default, shows all post tags.
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| after | string | The content after each term | ``''`` |
+| args | array | The arguments for get_terms | ``['taxonomy' => 'post_tag']`` |
+| before | string | The content before each term | ``''`` |
+| seperator | string | The seperator between each term | ``'/'`` |
+| terms | array | An optional custom array of terms | ``[]`` |
+| termStyle | string | The style for displaying the terms, either 'normal' or 'button' | ``'normal'`` |
 
 &nbsp;
 ## Title
+Displays a post title
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | array | Custom attributes for the post title | ``['itemprop' => 'name']`` |
+| link | string | An optional link, where the title may link to | ``''`` |
+| tag | string | The tag used for displaying the title | ``'h1'`` |
+| title | string | The actual title | ``get_the_title()`` |
 
 &nbsp;
 ## Type
+Displays the label or name for the current post type
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| name | string | Optional name that is displayed | ``''`` |
+| type | string | The post type of the current post | ``get_post_type()`` |
 
 &nbsp;
 ## Video
+Displays a video
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| attributes | string | The custom attributes for a video | ``['itemprop' => 'video']`` |
+| placer | string | The default class that is used to make the video response, assuming a 16:9 video | ``'atom-video-placer'`` |
+| video | string | The embed code, html5 video or src (url) to a video | ``''`` |
