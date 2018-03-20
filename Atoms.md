@@ -1,16 +1,19 @@
 Each atom has unique properties, besides the [common properties](https://github.com/makeitworkpress/wp-components/wiki/Common-Properties) you may give to each atom or molecule. These are listed here. These properties also have default values.
 
 A set of properties is defined while rendering an atom in the following way:
+```php
+MakeitWorkPress\WP_Components\Build::atom( string $atomname, array $properties );
+```
 
-The second parameter are the properties for the given atom. Properties are always in the form of an array,
+The second parameter is the properties for the given atom. Properties are always in the form of an array. The following gives an example for rendering an image, whose attachment ID is 71.
 
 ```php
-MakeitWorkPress\WP_Components\Build::atom( 'image', ['lazyload' => true] );
+MakeitWorkPress\WP_Components\Build::atom( 'image', ['image' => 71, 'lazyload' => true] );
 ```
 
 &nbsp;
 ## Archive Title
-The archive title automatically displays a title if it is used within a post, category or taxonomy archive. Often, this is in the archive.php, category.php or taxonomy.php theme template file.
+The archive title automatically displays an archive title if it is used within a post, category or taxonomy archive. Often, this is in the archive.php, category.php or taxonomy.php theme template file.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
