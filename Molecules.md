@@ -45,13 +45,15 @@ If a molecule supports to render atoms, they are often a property of that molecu
 ```
 To see this in action, please look to the example of the site header before.
 
+&nbsp;
 ## Footer
 Displays a site footer, usually the bottom part of a website. The footer consists of one section which may display sidebar, and a lower socket section with can contain several atoms.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | attributes | array | The custom properties for the footer | ``['itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPFooter']`` |
-| atoms | boolean or array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule) | false |
+| atoms | boolean or array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``false`` |
+| container | boolean | Whether the footer's content should be contained inside a container of be full-width | ``true`` |
 | sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. Also see the example below. | ``[]`` |
 
 ### Example of rendering a footer
@@ -78,3 +80,37 @@ MakeitWorkPress\WP_Components\Build::molecule(
     ] 
 );
 ```
+
+&nbsp;
+##Header
+Displays a site header
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| atoms | array | The atoms displayed in the middle part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| attributes | array | The custom properties for the header | ``['class' => 'molecule-header-top', 'itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPHeader']`` |
+| container | boolean | Whether the header's content should be contained inside a container of be full-width | ``true`` |
+| fixed | boolean | Whether the header should stick to top or not. | ``true`` |
+| headRoom | boolean | Whether the header should hide when scrolling down, but display when scrolling up. | ``false`` |
+| socketAtoms | array | The atoms displayed in the bottom part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| topAtoms | array | The atoms displayed in the top part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| transparent | boolean | Whether the header should be transparent or not. | ``false`` |
+
+&nbsp;
+##Post Footer
+Displays the footer within a post article
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| atoms | array | The atoms displayed in the post footer. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| container | boolean | Whether the post footer's content should be contained inside a container of be full-width | ``true`` |
+
+&nbsp;
+##Post Header
+Displays the header within a post article
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| atoms | boolean or array | The atoms displayed in the post header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``['title' => ['atom' => 'title', 'properties' => ['tag' => 'h1', 'attributes' => ['class' => 'entry-title']]]]`` |
+| container | boolean | Whether the post headers's content should be contained inside a container of be full-width | ``true`` |
+| scroll | boolean | Whether to show a scroll down button at the bottom of the post header or not | ``false`` |
