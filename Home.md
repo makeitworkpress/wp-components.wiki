@@ -31,10 +31,10 @@ If you want to render an atom, you have to utilize the Build class, the name of 
 MakeitWorkPress\WP_Components\Build::atom( string $name, array $properties, boolean $return = false );
 ```
 
-For example, rendering a lazyloading image molecule is done in the following manner:
+For example, rendering a lazyloading image molecule, where the attachment ID of the image is 71, is done in the following manner:
 
 ```php
-MakeitWorkPress\WP_Components\Build::atom( 'image', ['lazyload' => true] );
+MakeitWorkPress\WP_Components\Build::atom( 'image', ['image' => 71, 'lazyload' => true] );
 ```
 
 ### Rendering a molecule
