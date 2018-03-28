@@ -50,6 +50,7 @@ For example, rendering the header molecule is done in the following manner:
 MakeitWorkPress\WP_Components\Build::molecule( 'header', ['fixed' => true, 'transparent' => true] );
 ```
 
+### Common Properties
 Each component (either atom or molecule) can have custom properties and has a set of predefined properties, such as alignment, attributes, background, border, colour, float, height, parallax, rounded, width and so forth. These properties are explained in the [Common Properties Wiki Chapter](https://github.com/makeitworkpress/wp-components/wiki/Common-Properties).
 
 ## Compatibility
