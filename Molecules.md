@@ -47,14 +47,14 @@ To see this in action, please look to the example of the site header.
 
 &nbsp;
 ## Footer
-Displays a site footer, usually the bottom part of a website. The footer consists of one section which may display sidebar, and a lower socket section with can contain several atoms.
+Displays a site footer, usually the bottom part of a website. The footer consists of one section which may display the sidebar, and a lower socket section with can contain several atoms.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | attributes | array | The custom properties for the footer | ``['itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPFooter']`` |
 | atoms | array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
-| container | boolean | Whether the footer's content should be contained inside a container of be full-width | ``true`` |
-| sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. Also see the example below. | ``[]`` |
+| container | boolean | Whether the footer's content should be contained inside a container or be full-width | ``true`` |
+| sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. Also, see the example below. | ``[]`` |
 
 ### Example of rendering a footer
 The following displays a footer with two sidebars and a socket with a copyright message floating left and a menu floating right.
@@ -89,8 +89,8 @@ Displays a site header
 | -------------|-------------|-------------|-----|
 | atoms | array | The atoms displayed in the middle part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | attributes | array | The custom properties for the header | ``['class' => 'molecule-header-top', 'itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPHeader']`` |
-| container | boolean | Whether the header's content should be contained inside a container of be full-width | ``true`` |
-| fixed | boolean | Whether the header should stick to top or not. | ``true`` |
+| container | boolean | Whether the header's content should be contained inside a container or be full-width | ``true`` |
+| fixed | boolean | Whether the header should stick to the top or not. | ``true`` |
 | headRoom | boolean | Whether the header should hide when scrolling down, but display when scrolling up. | ``false`` |
 | socketAtoms | array | The atoms displayed in the bottom part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | topAtoms | array | The atoms displayed in the top part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
@@ -123,11 +123,11 @@ Display a grid or list of posts
 | -------------|-------------|-------------|-----|
 | ajax | boolean | Whether to load paginated posts through ajax or not. | ``true`` |
 | attributes | array | The custom attributes for posts. | See below |
-| infinite | boolean | Whether to load consecutive post pages through infite scrolling or not | ``false`` |
+| infinite | boolean | Whether to load consecutive post pages through infinite scrolling or not | ``false`` |
 | pagination | array | The arguments for the pagination atom. | ``['type' => 'numbers']`` |
 | postProperties | array | The properties for each post in the grid. | See below |
 | query | object | A WP_Query object containing the wanted posts | ``''`` |
-| queryArgs | array | The arguments for quering a post, based upon the WP_Query class | ``[]`` |
+| queryArgs | array | The arguments for querying a post, based upon the WP_Query class | ``[]`` |
 | view | string | The style of the grids. Accepts list, grid or a custom class | ``'list'`` |
 | wrapper | string | Custom class for the wrapper around posts | ``''`` |
 
@@ -189,18 +189,18 @@ The following values are the default values for the postProperties property. Thi
 
 &nbsp;
 ## Slider
-Displays a jQuery flexslider withc ustom slidecontent
+Displays a jQuery flexslider with custom slidecontent
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | attributes | array | The custom attributes for posts. | ``['data' => ['id' => uniqid()]]`` |
-| options | array | Whether to load consecutive post pages through infite scrolling or not | See below  |
-| scroll | boolean | Adds a scrollbutton to the bottom of the slider. | ``false`` |
+| options | array | The flexslider options for the slider | See below  |
+| scroll | boolean | Adds a scroll button to the bottom of the slider. | ``false`` |
 | slides | array | The actual slides, an array with video, image, atoms and attributes keys. See example below. | ``[]`` |
 | thumbnailSize | string | The default size for thumbnails, such as 'thumbnail'. If set, thumbnail navigation is added to the slides. Slides should have an image in the form of attachment ids. | ``''`` |
 
 ### Default values for the options property
-These are the default values for the options property. These option reflect the properties as they are [supported by Flexslider](https://github.com/woocommerce/FlexSlider/wiki/FlexSlider-Properties)
+These are the default values for the options property. These options reflect the properties as they are [supported by Flexslider](https://github.com/woocommerce/FlexSlider/wiki/FlexSlider-Properties)
 
 ```php
 [
@@ -240,7 +240,7 @@ This example renders a slider with three slides, once with an image and a white 
 ```
 
 ### Example for rendering a slider with thumbnails
-The following shows a slider with two large images and thumbnail navigation. This navigation has the same images, but in thumbnail size.
+The following shows a slider with two large images and thumbnail navigation. This navigation has the same images but in thumbnail size.
 
 ```php
     MakeitWorkPress\WP_Components\Build::molecule( 
