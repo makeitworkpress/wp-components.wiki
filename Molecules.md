@@ -43,7 +43,7 @@ If a molecule supports to render atoms, they are often a property of that molecu
     'key_for_atom' => ['atom' => string $atomname, 'properties' => array $atomproperties]
 ]
 ```
-To see this in action, please look to the example of the site header before.
+To see this in action, please look to the example of the site header.
 
 &nbsp;
 ## Footer
@@ -103,7 +103,7 @@ Displays the footer within a post article
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | atoms | array | The atoms displayed in the post footer. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
-| container | boolean | Whether the post footer's content should be contained inside a container of be full-width | ``true`` |
+| container | boolean | Whether the post footer's content should be contained inside a container or be full-width | ``true`` |
 
 &nbsp;
 ## Post Header
@@ -200,7 +200,7 @@ Displays a jQuery flexslider withc ustom slidecontent
 | thumbnailSize | string | The default size for thumbnails, such as 'thumbnail'. If set, thumbnail navigation is added to the slides. Slides should have an image in the form of attachment ids. | ``''`` |
 
 ### Default values for the options property
-This are the default values for the options property. These option reflect the properties as they are [supported by Flexslider](https://github.com/woocommerce/FlexSlider/wiki/FlexSlider-Properties)
+These are the default values for the options property. These option reflect the properties as they are [supported by Flexslider](https://github.com/woocommerce/FlexSlider/wiki/FlexSlider-Properties)
 
 ```php
 [
