@@ -31,7 +31,7 @@ MakeitWorkPress\WP_Components\Build::molecule('header', [
         'data'      => ['src' => 'https://www.destination.com'],
         'itemscope' => 'itemscope'
         'itemtype'  => 'http://schema.org/WPHeader'
-        'style'     => ['margin-top' => 40px]
+        'style'     => ['margin-top' => '40px']
     ],
     'background' => 'green',
     'height'     => 'quarter'
