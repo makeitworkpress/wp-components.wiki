@@ -35,6 +35,29 @@ MakeitWorkPress\WP_Components\Build::molecule(
 );
 ```
 
+There is also a shorter function available:
+
+```php
+wpc_molecule( 
+    'header', 
+    [
+         'atoms' => [
+              'logo' => [
+                  'atom'       => 'logo', 
+                  'properties' => [
+                      'default' => ['src' => 'http://www.url.com/logo.jpg', 'height' => 80, 'width' => 240]
+                   ]
+              ],
+              'menu' => [
+                  'atom' => 'menu', 
+                  'properties' => ['args' => ['theme_location' => 'main']]
+              ]
+         ], 
+         'fixed' => true
+    ] 
+);
+```
+
 ### Rendering atoms inside a molecule
 If a molecule supports to render atoms, they are often a property of that molecule. They are always formatted in the following way:
 
