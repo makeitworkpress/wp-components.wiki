@@ -38,3 +38,4 @@
   * [Post Header](https://github.com/makeitworkpress/wp-components/wiki/Molecules#post-header)
   * [Posts](https://github.com/makeitworkpress/wp-components/wiki/Molecules#posts)
   * [Slider](https://github.com/makeitworkpress/wp-components/wiki/Molecules#slider)
+* [Action & Filter Hooks](https://github.com/makeitworkpress/wp-components/wiki/Action-&-Filter-Hooks)
