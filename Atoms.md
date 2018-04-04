@@ -16,6 +16,12 @@ The following gives an example for rendering an image, whose attachment ID is 71
 MakeitWorkPress\WP_Components\Build::atom( 'image', ['image' => 71, 'lazyload' => true] );
 ```
 
+There is also a shorter function available:
+
+```php
+wpc_atom( 'image', ['image' => 71, 'lazyload' => true] );
+```
+
 &nbsp;
 ## Archive Title
 The archive title automatically displays an archive title if it is used within a post, category or taxonomy archive. Often, this is in the archive.php, category.php or taxonomy.php theme template file.
