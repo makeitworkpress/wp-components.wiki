@@ -25,7 +25,7 @@ $components = new MakeitWorkPress\WP_Components\Boot( ['css' => false, 'js' => f
 ```
 
 ### Rendering an atom
-If you want to render an atom, you have to utilize the Build class, the name of the atom, the properties and eventually if you want to return instead of echo. Probably, we might write a shorter function for this in future versions.
+If you want to render an atom, you have to utilize the Build class, the name of the atom, the properties and eventually if you want to return instead of echo. 
 
 ```php
 MakeitWorkPress\WP_Components\Build::atom( string $name, array $properties, boolean $return = false );
@@ -35,6 +35,12 @@ For example, rendering a lazyloading image molecule, where the attachment ID of 
 
 ```php
 MakeitWorkPress\WP_Components\Build::atom( 'image', ['image' => 71, 'lazyload' => true] );
+```
+
+There is also a shorter function available:
+
+```php
+wpc_atom( 'image', ['image' => 71, 'lazyload' => true] );
 ```
 
 ### Rendering a molecule
@@ -48,6 +54,12 @@ For example, rendering the header molecule is done in the following manner:
 
 ```php
 MakeitWorkPress\WP_Components\Build::molecule( 'header', ['fixed' => true, 'transparent' => true] );
+```
+
+There is also a shorter function available:
+
+```php
+wpc_molecule( 'header', ['fixed' => true, 'transparent' => true] );
 ```
 
 ### Common Properties
