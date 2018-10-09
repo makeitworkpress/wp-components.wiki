@@ -63,10 +63,13 @@ If a molecule supports to render atoms, they are often a property of that molecu
 
 ```php
 [
-    'key_for_atom' => ['atom' => string $atomname, 'properties' => array $atomproperties]
+    'key_for_atom'   => [
+        'atom'       => string $atomname,      // The name of the atom
+        'properties' => array $atomproperties  // The properties for the given atom
+    ]
 ]
 ```
-To see this in action, please look to the example of the site header.
+To see this in action, please look to the example of the site header above.
 
 &nbsp;
 ## Footer
