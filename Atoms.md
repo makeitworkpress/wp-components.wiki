@@ -480,7 +480,7 @@ MakeitWorkPress\WP_Components\Build::atom( 'tabs', [
          ],
         'tab_two' => [
             'icon'    => 'sign-out', // The icon in the tab, in this case the sign-out icon
-            'link'    => 'https://www.domain.com/signout/' // This tab will not have content but lead the given url.
+            'link'    => 'https://www.domain.com/signout/' // This tab will not have content but follow the given url.
             'title'   => __('Sign Out', 'textdomain') // The title of the tab
          ],
     ]
