@@ -246,12 +246,12 @@ Displays a logo with accompanying rich snippets.
 | -------------|-------------|-------------|-----|
 | attributes| array | The custom logo attributes. | ``['href' =>  esc_url( home_url('/') ), 'itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/Organization',]`` |
 | alt | string | The alt text for the logo | ``'__('Logo', 'components')'`` |
-| default | array | The default logo image | ``['src' => '', 'height' => '', 'width' => '']`` |
-| defaultTransparent | array| The logo for transparent headers | ``['src' => '', 'height' => '', 'width' => '']`` |
-| mobile | array | The logo image displayed for cellphones | ``['src' => '', 'height' => '', 'width' => '']`` |
-| mobileTransparent | array | The transparent logo image displayed for cellphones | ``['src' => '', 'height' => '', 'width' => '']`` |
-| tablet | array | The logo image displayed for tablets | ``['src' => '', 'height' => '', 'width' => '']`` |
-| tabletTransparent | array | The transparent logo image displayed for tablets | ``'large'`` |
+| default | array | The default logo image. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| defaultTransparent | array| The logo for transparent headers. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| mobile | array | The logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| mobileTransparent | array | The transparent logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| tablet | array | The logo image displayed for tablets. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| tabletTransparent | array | The transparent logo image displayed for tablets. Also accepts integers for attachment ids. | ``'large'`` |
 | title | string | The title for the logo | ``'esc_attr( get_bloginfo('name') )'`` |
 
 &nbsp;
