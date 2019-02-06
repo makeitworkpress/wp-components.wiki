@@ -215,27 +215,27 @@ The following values are the default values for the postProperties property. Thi
 
 &nbsp;
 ## Slider
-Displays a jQuery flexslider with custom slidecontent
+Displays a slider with custom slidecontent based upon tinyeslider
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | attributes | array | The custom attributes for posts. | ``['data' => ['id' => uniqid()]]`` |
-| options | array | The flexslider options for the slider | See below  |
+| options | array | The Tinyslider options for the slider | See below  |
 | scroll | boolean | Adds a scroll button to the bottom of the slider. | ``false`` |
-| slides | array | The actual slides, an array with video, image, atoms and attributes keys. See example below. | ``[]`` |
-| thumbnailSize | string | The default size for thumbnails, such as 'thumbnail'. If set, thumbnail navigation is added to the slides. Slides should have an image in the form of attachment ids. | ``''`` |
+| slides | array | The actual slides, an array with video, image, atoms and attributes keys. See the example below. | ``[]`` |
+| thumbnailSize | string | The default size for thumbnails, such as 'thumbnail'. If set, thumbnail navigation is added to the slides. Slides should have an image in the form of attachment IDs. | ``''`` |
 
 ### Default values for the options property
-These are the default values for the options property. These options reflect the properties as they are [supported by Flexslider](https://github.com/woocommerce/FlexSlider/wiki/FlexSlider-Properties)
+These are the default values for the options property. These options reflect the properties as they are [supported by Tinyslider](https://github.com/ganlanyuan/tiny-slider#options)
 
 ```php
 [
-    'animation'         => 'fade',      // Type of animation
-    'animationSpeed'    => 500,         // Speed of animation
-    'nextText'          => '<i class="fa fa-angle-right"></i>',  // Next indicator 
-    'prevText'          => '<i class="fa fa-angle-left"></i>',  // Prev indicator
-    'slideshowSpeed'    => 5000 ,       // Speed of slideshow
-    'smoothHeight'      => false        // Smoothes the height
+        'arrowKeys'         => true,
+        'autoHeight'        => true,
+        'controlsText'      => ['<i class="fa fa-angle-left"></i>', '<i class="fa fa-angle-right"></i>'],	
+        'navPosition'       => 'bottom',
+        'mode'              => 'carousel',      // Type of animation
+        'speed'             => 500,             // Speed of animation
 ]
 ```
 
