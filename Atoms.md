@@ -207,13 +207,13 @@ Displays a copyright element, properly formatted with rich snippets.
 
 &nbsp;
 ## Date
-Displays a date in a time element.
+Displays the date in a time element.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | attributes | array | Custom attributes for date | ``['datetime' => get_the_date('c'), 'itemprop' => 'datePublished']`` |
 | date | string | The displayed date | ``get_the_date()`` |
-| icon | string | Optional icon before the date | ``''`` |
+| icon | string | Optional font awesome icon before the date, such as ``'clock-o'``. | ``''`` |
 
 &nbsp;
 ## Description
