@@ -500,7 +500,7 @@ Displays a list of terms associated with a certain post.
 This example shows how taxonomies may be defined.
 
 ```php
-MakeitWorkPress\WP_Components\Build::atom( 'tabs', [
+MakeitWorkPress\WP_Components\Build::atom( 'termlist', [
     'id'           => 6, // The post ID is going to be 6
     'taxonomies'   => [
         // We display terms from the category taxonomy
