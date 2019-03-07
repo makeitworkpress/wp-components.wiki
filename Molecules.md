@@ -80,7 +80,7 @@ Displays a site footer, usually the bottom part of a website. The footer consist
 | attributes | array | The custom properties for the footer | ``['itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPFooter']`` |
 | atoms | array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | container | boolean | Whether the footer's content should be contained inside a container or be full-width | ``true`` |
-| gridGap | string | The optional grid gap between the sidebars. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``''`` |
+| gridGap | string | The optional grid gap between the sidebars. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``'default'`` |
 | sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. These are ``'full'``, ``'half'``, ``'third'``, ``'two-third'``, ``'fourth'``, ``'three-fourth'`` and ``'fifth'``. Also, see the example below. | ``[]`` |
 
 ### Example of rendering a footer
@@ -150,7 +150,7 @@ Display a grid or list of posts
 | -------------|-------------|-------------|-----|
 | ajax | boolean | Whether to load paginated posts through ajax or not. | ``true`` |
 | attributes | array | The custom attributes for posts. | See below |
-| gridGap | string | The optional grid gap between the various posts. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``''`` |
+| gridGap | string | The optional grid gap between the various posts. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``'default'`` |
 | infinite | boolean | Whether to load consecutive post pages through infinite scrolling or not | ``false`` |
 | pagination | array | The arguments for the pagination atom. | ``['type' => 'numbers']`` |
 | postProperties | array | The properties for each post in the grid. | See below |
