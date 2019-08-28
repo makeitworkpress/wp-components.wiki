@@ -183,7 +183,7 @@ The following values are the default values for the postProperties property. Thi
             'itemtype'  => 'http://schema.org/BlogPosting'            
     ],
     // Indicates if we put author and other schema.org data within a blog bost
-    'blogScheme'    => true,                            
+    'blogSchema'    => true,                            
     // Accepts a set of atoms for within the content
     'contentAtoms'  => [
         'content' => [ 
