@@ -64,6 +64,7 @@ The author element displays a post author box, with a possible image and descrip
 | jobTitle | string | An optional job title for the author | ``''`` |
 | name | string | The name of the author | ``get_the_author()`` |
 | prepend | string | A custom string before the author's name | ``''`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attribute. | ``true`` |
 | url | string | The url to the author's page | ``esc_url( get_author_posts_url( $post->post_author ) )`` |
 
 ### Default values for attributes property
@@ -192,6 +193,7 @@ Displays the content or excerpt from a post
 | attributes | array | Custom content attributes | ``['itemprop' => 'text']`` |
 | content | string | A string for displaying custom content | ``''`` |
 | pages | string | Includes the pagination element for multi-page content | ``wp_link_pages( ['echo' => false] )`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | type | string | The type of content, accepts 'content' or 'excerpt' | ``'content'`` |
 
 &nbsp;
@@ -214,6 +216,7 @@ Displays the date in a time element.
 | attributes | array | Custom attributes for date | ``['datetime' => get_the_date('c'), 'itemprop' => 'datePublished']`` |
 | date | string | The displayed date | ``get_the_date()`` |
 | icon | string | Optional font awesome icon before the date, such as ``'clock-o'``. | ``''`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 
 &nbsp;
 ## Description
@@ -223,6 +226,7 @@ Displays a description
 | -------------|-------------|-------------|-----|
 | attributes | array | Custom attributes for description | ``['itemprop' => 'description']`` |
 | description | string | The actual description | ``''`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | tag | string | The html tag used for displaying the description | ``'p'`` |
 
 &nbsp;
@@ -236,6 +240,7 @@ Displays an image wrapped in a figure element
 | lazyload | boolean | If the image should be lazyloaded | ``false`` |
 | link | boolean | Accepts any url, linking the image. If set to post, gets the link of the current post. | ``''`` |
 | post | boolean | Passes a post id. Can be used if the permalink does not work | ``''`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | size | boolean | The image size to load | ``'large'`` |
 
 &nbsp;
@@ -250,6 +255,7 @@ Displays a logo with accompanying rich snippets.
 | defaultTransparent | array| The logo for transparent headers. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | mobile | array | The logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | mobileTransparent | array | The transparent logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | tablet | array | The logo image displayed for tablets. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | tabletTransparent | array | The transparent logo image displayed for tablets. Also accepts integers for attachment ids. | ``'large'`` |
 | title | string | The title for the logo | ``'esc_attr( get_bloginfo('name') )'`` |
@@ -320,6 +326,7 @@ The rating component stores it values in the components_rating meta field and th
 | min | string | The minimum rating value | ``0`` |
 | rate | boolean | If visitors can rate | ``true`` |
 | reviewed | string | The name of the item that is being reviewed | ``''`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | value | string | An optional author for this review | ``get_post_meta(get_the_ID(), 'components_rating', true) ? get_post_meta(get_the_ID(), 'components_rating', true) : 0`` |
 
 &nbsp;
@@ -494,6 +501,7 @@ Displays a list of terms associated with a certain post.
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | id | int | The post ID for the termlist | ``get_the_ID()`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | taxonomies | array | The taxonomies to load the termlist for. See the example for the format. If this value is empty, it will automatically load the terms for each taxonomy associated with a post | ``[]`` |
 
 ### Example
@@ -542,6 +550,7 @@ Displays a post title
 | -------------|-------------|-------------|-----|
 | attributes | array | Custom attributes for the post title | ``['itemprop' => 'name']`` |
 | link | string | An optional link, where the title may link to | ``''`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | tag | string | The tag used for displaying the title | ``'h1'`` |
 | title | string | The actual title | ``get_the_title()`` |
 
@@ -562,6 +571,7 @@ Displays a video
 | -------------|-------------|-------------|-----|
 | attributes | string | The custom attributes for a video | ``['itemprop' => 'video']`` |
 | placer | string | The default class that is used to make the video response, assuming a 16:9 video | ``'atom-video-placer'`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | video | string | The embed code, html5 video or src (url) to a video | ``''`` |
 | videoHeight | int | A custom height for the video. Applies if the video property is an url. | ``''`` |
 | videoWidth | int | A custom width for the video. Applies if the video property is an url. | ``''`` |
