@@ -156,6 +156,7 @@ Display a grid or list of posts
 | postProperties | array | The properties for each post in the grid. | See below |
 | query | object | A WP_Query object containing the wanted posts | ``''`` |
 | queryArgs | array | The arguments for querying a post, based upon the WP_Query class | ``[]`` |
+| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | view | string | The style of the grids. Accepts list, grid or a custom class | ``'list'`` |
 | wrapper | string | Custom class for the wrapper around posts | ``''`` |
 
