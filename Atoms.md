@@ -569,9 +569,13 @@ Displays a video
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| attributes | string | The custom attributes for a video | ``['itemprop' => 'video']`` |
-| placer | string | The default class that is used to make the video response, assuming a 16:9 video | ``'atom-video-placer'`` |
-| schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
-| video | string | The embed code, html5 video or src (url) to a video | ``''`` |
-| videoHeight | int | A custom height for the video. Applies if the video property is an url. | ``''`` |
+| attributes | string | The custom attributes for a video. | ``['itemprop' => 'video']`` |
+| date | string | The structured data uploadDate for the video. | ``''`` |
+| description| string | The structured data description for the video. | ``''`` |
+| name | string | The structured data name for the video. | ``''`` |
+| placer | string | The default class that is used to make the video response, assuming a 16:9 video. | ``'atom-video-placer'`` |
+| schema | boolean | Whether to display structured data or not. Also removes schematic attributes. | ``true`` |
+| thumbnail | string | The URL to the thumbnail of the video. | ``''`` |
+| video | string | The embed code, html5 video or src (URL) to a video. | ``''`` |
+| videoHeight | int | A custom height for the video. Applies if the video property is an URL. | ``''`` |
 | videoWidth | int | A custom width for the video. Applies if the video property is an url. | ``''`` |
