@@ -13,13 +13,13 @@ The second parameter is the properties for the given atom. Properties are always
 The following gives an example for rendering an image, whose attachment ID is 71.
 
 ```php
-MakeitWorkPress\WP_Components\Build::atom( 'image', ['image' => 71, 'lazyload' => true] );
+MakeitWorkPress\WP_Components\Build::atom( 'image', ['image' => 71] );
 ```
 
 There is also a shorter function available:
 
 ```php
-wpc_atom( 'image', ['image' => 71, 'lazyload' => true] );
+wpc_atom( 'image', ['image' => 71] );
 ```
 
 &nbsp;
@@ -237,7 +237,6 @@ Displays an image wrapped in a figure element
 | -------------|-------------|-------------|-----|
 | enlarge | boolean | Whether the image should be enlarged on hover or not. | ``false`` |
 | image | string or int | Accepts a complete <img> tag, an integer to an attachment ID or a custom string. If set to a custom string, it will look for the image id in a meta key equal to that string | ``''`` |
-| lazyload | boolean | If the image should be lazyloaded | ``false`` |
 | link | boolean | Accepts any url, linking the image. If set to post, gets the link of the current post. | ``''`` |
 | post | boolean | Passes a post id. Can be used if the permalink does not work | ``''`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
