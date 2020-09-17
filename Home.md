@@ -29,8 +29,9 @@ There are a couple of other configurations available:
 $components = new MakeitWorkPress\WP_Components\Boot( [
     'css'           => true,            // Loads the default css. Defaults to true.
     'js'            => true,            // Loads the default js. Defaults to true.
-    'tinyslider'    => true,            // Loads the slider js and css. Defaults to true.
-    'scrollreveal'  => true,            // Loads the scrollreveal JS. Defaults to true.
+    'fontawesome'   => true,            // Loads the FontAwesome css. Defaults to true.
+    'tinyslider'    => true,            // Loads the TinySlider js and css. Defaults to true.
+    'scrollreveal'  => true,            // Loads the ScrollReveal JS. Defaults to true.
     'hover'         => false,           // Whether to load hover.css or not. Defaults to false.
     'animate'       => false,           // Whether to load animate.css or not. Defaults to false.
     'language'      => 'wp-components'  // The default language domain
