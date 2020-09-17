@@ -522,7 +522,6 @@ Displays a list of terms associated with a certain post.
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | id | int | The post ID for the termlist | ``get_the_ID()`` |
-| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each term. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | taxonomies | array | The taxonomies to load the termlist for. See the example for the format. If this value is empty, it will automatically load the terms for each taxonomy associated with a post | ``[]`` |
 
