@@ -10,18 +10,31 @@ The components are separated into two classes, namely atoms which are single com
 
 Require the Ajax.php, Boot.php and Build.php files in your theme functions.php or a custom plugin. Additionally, you could also use an autoloader or include it as a repository using Composer. 
 
-### Booting Components
-Before building components, you should boot the general script which enqueues the styles and scripts of the components.
+### Booting the Instance
+Before building components, you should boot the general script which enqueues the styles, scripts and some general settings for displaying the components.
 
-
+Default usage:
 ```php
 $components = new MakeitWorkPress\WP_Components\Boot();
 ```
 
-If you don't want to include the scripts (which breaks some of the components), you can insert configurations in the component like this:
+If you don't want to include the scripts (which **will break** some of the components), you can insert configurations in the component like this:
 
 ```php
 $components = new MakeitWorkPress\WP_Components\Boot( ['css' => false, 'js' => false] );
+```
+
+There are a couple of other configurations available:
+```php
+$components = new MakeitWorkPress\WP_Components\Boot( [
+    'css'           => true,            // Loads the default css. Defaults to true.
+    'js'            => true,            // Loads the default js. Defaults to true.
+    'tinyslider'    => true,            // Loads the slider js and css. Defaults to true.
+    'scrollreveal'  => true,            // Loads the scrollreveal JS. Defaults to true.
+    'hover'         => false,           // Whether to load hover.css or not. Defaults to false.
+    'animate'       => false,           // Whether to load animate.css or not. Defaults to false.
+    'language'      => 'wp-components'  // The default language domain
+] );
 ```
 
 ### Rendering an atom
