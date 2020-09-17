@@ -226,10 +226,32 @@ Displays a common section
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | atoms | array | The atoms displayed in the section. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| columns | array | Columns to display with their corresponding width and containing atoms. Use ['column' => 'half', 'atoms' => [['atom' => 'atom']]] | ``[]`` |
 | container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
-| container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
-| container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
-| container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
+| grid | boolean | Whether the section's content can be displayed in a grid | ``false`` |
+| gridGap | string | The gap between items within the grid | ``'default'`` |
+| molecules | array | The molecules displayed in the section. Works similar as [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule), but you can specify molecules now. | ``[]`` |
+| tag | string | The tag used to display the section | ``'section'`` |
+| video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
+
+### Example
+Displays a section with video background and one column with a string atom.
+
+```php
+wpc_molecule( 'section', [
+    'columns' => [
+        [
+            'column' => 'full', 
+            'atoms'  => [
+                'string' => ['atom' => 'string', 'properties' => ['string' => 'Column!']]
+            ]
+        ]
+    ],
+    'grid'      => true,
+    'height'    => 'normal',
+    'video'     => 'https://teenstreet.life/wp-content/uploads/2020/07/ts-opening-video-compressed.mp4'
+] );
+```
 
 
 &nbsp;
