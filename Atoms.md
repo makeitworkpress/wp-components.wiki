@@ -248,7 +248,7 @@ Displays a simple unordered or ordered list
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) for the item. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
+| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each item in the list. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | items | array | The array of items. Each item should be an array with a title key, and an optional icon (indicated by a [font-awesome icon class](https://fontawesome.com/v4.7.0/)), optional description and optional link key. | ``[]`` |
 | titleTag| string | The optional title tag for the list item title. | ``'h4'`` |
 
@@ -390,6 +390,7 @@ Displays a set of sharing buttons
 | colorBackground | boolean | If the sharing buttons should have a background | ``true`` |
 | enabled | array | The networks that are enabled | ``[ 'facebook', 'twitter', 'linkedin', 'google-plus', 'pinterest', 'reddit', 'stumbleupon', 'pocket', 'whatsapp' ]`` |
 | fixed | boolean | If the shared icons should be fixed to the left of the screen | ``false`` |
+| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | share | string | The label at the beginning of the sharing icons | ``__('Share:', 'wp-components')`` |
 | networks | array | How the sharing buttons are build up | See below |
 
@@ -450,6 +451,7 @@ Displays a selection of social icons, linking to social profiles
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | colorBackground| boolean | If the icons should have a background | ``true`` |
+| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | icons | array | The default font awesome icons for each network | See below |
 | urls | array | The urls to profiles, in the format 'network' => 'url', e.g. ['facebook' => 'http://www.facebook.com/profile/'] | ``[]`` |
 | titles | array | Optional titles, displayed next to the icons, in the format 'network' => 'title', e.g. ['facebook' => 'Facebook']  | ``[]`` |
@@ -488,6 +490,7 @@ Displays a tabs component.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
+| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each tab. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | position | string | The position of the tabs, either top, right or left | ``'top'`` |
 | tabs | array | The different tabs, with keys as ids and an array with content, icon (as a Font Awesome string), link and title as keys | ``[]`` |
 
@@ -519,6 +522,7 @@ Displays a list of terms associated with a certain post.
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | id | int | The post ID for the termlist | ``get_the_ID()`` |
+| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each term. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | taxonomies | array | The taxonomies to load the termlist for. See the example for the format. If this value is empty, it will automatically load the terms for each taxonomy associated with a post | ``[]`` |
 
@@ -556,6 +560,7 @@ Displays terms from a given taxonomy, either styled normally or as buttons. Each
 | after | string | The content after each term | ``''`` |
 | args | array | The arguments for get_terms | ``['taxonomy' => 'post_tag']`` |
 | before | string | The content before each term | ``''`` |
+| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | seperator | string | The seperator between each term | ``'/'`` |
 | terms | array | An optional custom array of terms | ``[]`` |
 | termStyle | string | The style for displaying the terms, either 'normal' or 'button' | ``'normal'`` |
