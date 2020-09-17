@@ -13,6 +13,7 @@
   * [Date](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#date)
   * [Description](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#description)
   * [Image](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#image)
+  * [List](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#list)
   * [Logo](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#logo)
   * [Menu](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#menu)
   * [Meta](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#meta)
