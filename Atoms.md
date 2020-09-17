@@ -248,16 +248,24 @@ Displays a simple unordered or ordered list
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
+| grid | boolean | Display the list as a grid. | ``false`` |
+| gridGap| string | The gap between grid items. | ``'default'`` |
 | hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each item in the list. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | items | array | The array of items. Each item should be an array with a title key, and an optional icon (indicated by a [font-awesome icon class](https://fontawesome.com/v4.7.0/)), optional description and optional link key. | ``[]`` |
+| style| string | The style, either default or card (adds padding and a white background). | ``'default'`` |
 | titleTag| string | The optional title tag for the list item title. | ``'h4'`` |
 
 ### Example
 ```php
-wpc_atom('list', ['items' => 
-   [
-       ['icon' => 'user', 'label' => __('List Title')]
-   ]
+wpc_atom('list', [
+    // 'animation' => 'bounce',
+    'grid'      => true,
+    // 'hoverItem' => 'grow',
+    'items'     => [
+        ['icon' => 'user', 'title' => __('Label'), 'link' => 'https://url.com', 'description' => __('A whole story'), 'column' => 'half'],
+        ['icon' => 'user', 'title' => __('Label'), 'link' => 'https://url.com', 'description' => __('A whole story'), 'column' => 'half']
+    ],
+    'style'     => 'card'
 ]);
 ```
 
