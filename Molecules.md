@@ -82,6 +82,7 @@ Displays a site footer, usually the bottom part of a website. The footer consist
 | container | boolean | Whether the footer's content should be contained inside a container or be full-width | ``true`` |
 | gridGap | string | The optional grid gap between the sidebars. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``'default'`` |
 | sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. These are ``'full'``, ``'half'``, ``'third'``, ``'two-third'``, ``'fourth'``, ``'three-fourth'`` and ``'fifth'``. Also, see the example below. | ``[]`` |
+| video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
 ### Example of rendering a footer
 The following displays a footer with two sidebars and a socket with a copyright message floating left and a menu floating right.
@@ -122,6 +123,7 @@ Displays a site header
 | socketAtoms | array | The atoms displayed in the bottom part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | topAtoms | array | The atoms displayed in the top part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | transparent | boolean | Whether the header should be transparent or not. | ``false`` |
+| video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
 &nbsp;
 ## Post Footer
@@ -131,6 +133,7 @@ Displays the footer within a post article
 | -------------|-------------|-------------|-----|
 | atoms | array | The atoms displayed in the post footer. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | container | boolean | Whether the post footer's content should be contained inside a container or be full-width | ``true`` |
+| video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
 &nbsp;
 ## Post Header
@@ -141,6 +144,7 @@ Displays the header within a post article
 | atoms | array | The atoms displayed in the post header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``['title' => ['atom' => 'title', 'properties' => ['tag' => 'h1', 'attributes' => ['class' => 'entry-title']]]]`` |
 | container | boolean | Whether the post headers's content should be contained inside a container of be full-width | ``true`` |
 | scroll | boolean | Whether to show a scroll down button at the bottom of the post header or not | ``false`` |
+| video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
 &nbsp;
 ## Posts
@@ -215,6 +219,18 @@ The following values are the default values for the postProperties property. Thi
    'organization'  => get_bloginfo('name')
 ]
 ```
+&nbsp;
+## Section
+Displays a common section
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| atoms | array | The atoms displayed in the section. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
+| container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
+| container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
+| container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
+
 
 &nbsp;
 ## Slider
