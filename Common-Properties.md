@@ -12,6 +12,7 @@ Each atom or molecule can have a set of common properties which affect the wrapp
 | display | string | How a component is displayed | ``'block'``, ``'hidden'``, ``'inline'``, ``'inline-block'``, ``'none'`` |
 | float | string | The float of a component | ``'center'``, ``'left'``, ``'right'`` |
 | grid | string | The column width of a component | ``'full'``, ``'three-fourth'``, ``'two-third'``, ``'half'``, ``'third'``, ``'fourth'``, ``'fifth'``  |
+| hover | string | The hover effect for the component | Accepts [hover.css](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) values such as ``'grow'`` or ``'icon-forward'`` if the component has an icon. For this to work, you need to [set the hover configuration while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). |
 | height | string | The height of a component | ``'full'`` (equals 100vh), ``'normal'`` (equals 75vh), ``'half'`` (equals 50vh), ``'third'`` (equals 33vh), ``'quarter'`` (equals 25vh) or any custom css value (e.g. 400px or 30vh)  |
 | parallax | boolean | Whether a components background should have the parallax effect | ``true`` or ``false`` |
 | position | boolean | The position of a component's children through flexbox. | ``'bottom-center'``, ``'bottom-left'``, ``'bottom-right'``, ``'middle-center'``, ``'middle-left'``, ``'middle-right'``, ``'top-center'``, ``'top-left'``, ``'top-right'`` |
