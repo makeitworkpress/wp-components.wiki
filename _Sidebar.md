@@ -15,6 +15,7 @@
   * [Image](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#image)
   * [List](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#list)
   * [Logo](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#logo)
+  * [Map](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#map)
   * [Menu](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#menu)
   * [Meta](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#meta)
   * [Modal](https://github.com/makeitworkpress/wp-components/wiki/Atoms/#modal)
