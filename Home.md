@@ -34,6 +34,7 @@ $components = new MakeitWorkPress\WP_Components\Boot( [
     'scrollreveal'  => true,            // Loads the ScrollReveal JS. Defaults to true.
     'hover'         => false,           // Whether to load hover.css or not. Defaults to false.
     'animate'       => false,           // Whether to load animate.css or not. Defaults to false.
+    'maps'          => '',              // Add a Google Maps API key here, which will enable the use of the map atom.
     'language'      => 'wp-components'  // The default language domain
 ] );
 ```
