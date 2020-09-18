@@ -287,6 +287,17 @@ Displays a logo with accompanying rich snippets.
 | title | string | The title for the logo | ``'esc_attr( get_bloginfo('name') )'`` |
 
 &nbsp;
+## Map
+Displays a Google Map/
+
+| Property | Type | Description| Default Values |
+| -------------|-------------|-------------|-----|
+| center | array | The map center. | ``['lat' => 52.090736, 'lng' => 5.121420]`` |
+| id | string | The map id. Change if you're using multiple maps at one page. | ``'wpcDefaultMap'`` |
+| markers | string | The array of markers with either latitude and longitude or the address. For example, ``[['lat' => 52.090736, 'lng' => 5.121420]]`` or ``[['address' => 'Broadway, New York']]``  | ``[]`` |
+| zoom | int | The map zoom level. | ``12`` |
+
+&nbsp;
 ## Menu
 Displays a WordPress menu.
 
