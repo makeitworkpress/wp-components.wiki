@@ -282,6 +282,7 @@ Displays a logo with accompanying rich snippets.
 | mobile | array | The logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | mobileTransparent | array | The transparent logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
+| size| string | The image size of the image that is loaded, such as ``'medium'`` or ``'full'``. | ``'medium'`` |
 | tablet | array | The logo image displayed for tablets. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | tabletTransparent | array | The transparent logo image displayed for tablets. Also accepts integers for attachment ids. | ``'large'`` |
 | title | string | The title for the logo | ``'esc_attr( get_bloginfo('name') )'`` |
