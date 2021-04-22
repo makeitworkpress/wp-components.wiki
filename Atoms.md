@@ -289,7 +289,7 @@ Displays a logo with accompanying rich snippets.
 
 &nbsp;
 ## Map
-Displays a Google Map/
+Displays a Google Map.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
