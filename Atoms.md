@@ -388,6 +388,7 @@ Displays a search field, which optionally may have ajax powered search
 | collapse | boolean | If set to true, only shows a search icon that opens a form upon click | ``false`` |
 | form | string | The searchform | ``get_search_form(false)`` |
 | link | string | The link to the search page | ``esc_url( get_search_link('') )`` |
+| types | array | Limit the search to specific post types, expects post type names. | ``''`` |
 
 ### Default values for attributes property
 The data attributes are used to define how the ajax search is performed.
@@ -397,7 +398,7 @@ The data attributes are used to define how the ajax search is performed.
             'delay'     => 300,      // Delay to start searching after typing
             'length'    => 3,        // The length of the search string to start querying with ajax
             'none'      => __('Bummer! No results found', 'components'), // The text when there are no results
-            'number'    => 5         // The amount of posts to query with ajax   
+            'number'    => 5         // The number of posts to query with ajax   
     ]
 ```
 
