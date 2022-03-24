@@ -143,7 +143,7 @@ Displays a fullwidth section, containing any possible atom or columns.
 | video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
 &nbsp;
-## Post Header && Post Footer
+## Post Header & Post Footer
 The Post Header and Post Footer are deprecated. Use the section molecule instead.
 
 &nbsp;
