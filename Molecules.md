@@ -80,7 +80,7 @@ Displays a site footer, usually the bottom part of a website. The footer consist
 | attributes | array | The custom properties for the footer | ``['itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPFooter']`` |
 | atoms | array | The atoms displayed in the socket. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | container | boolean | Whether the footer's content should be contained inside a container or be full-width | ``true`` |
-| gridGap | string | The optional grid gap between the sidebars. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``'default'`` |
+| grid_gap | string | The optional grid gap between the sidebars. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``'default'`` |
 | sidebars | array | Contains an array of sidebars, with sidebar names/ids as keys and grid classes as values. Grid classes support the grid classes as provided by WP Components. These are ``'full'``, ``'half'``, ``'third'``, ``'two-third'``, ``'fourth'``, ``'three-fourth'`` and ``'fifth'``. Also, see the example below. | ``[]`` |
 | video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
@@ -119,32 +119,32 @@ Displays a site header
 | attributes | array | The custom properties for the header | ``['class' => 'molecule-header-top', 'itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPHeader']`` |
 | container | boolean | Whether the header's content should be contained inside a container or be full-width | ``true`` |
 | fixed | boolean | Whether the header should stick to the top or not. | ``true`` |
-| headRoom | boolean | Whether the header should hide when scrolling down, but display when scrolling up. | ``false`` |
-| socketAtoms | array | The atoms displayed in the bottom part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
-| topAtoms | array | The atoms displayed in the top part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| head_room | boolean | Whether the header should hide when scrolling down, but display when scrolling up. | ``false`` |
+| socket_atoms | array | The atoms displayed in the bottom part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| top_atoms | array | The atoms displayed in the top part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | transparent | boolean | Whether the header should be transparent or not. | ``false`` |
 | video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
 &nbsp;
-## Post Footer
-Displays the footer within a post article
+## Section
+Displays a fullwidth section, containing any possible atom or columns.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| atoms | array | The atoms displayed in the post footer. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| atoms | array | The atoms that are displayed in the section See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
+| columns | array | Columns to display with their corresponding width and containing atoms or molecules. Use ``['column' => 'half', 'atoms' => [['atom' => 'atom']]]`` | ``[]`` |
 | container | boolean | Whether the post footer's content should be contained inside a container or be full-width | ``true`` |
+| custom_action | string | Adds a dynamic custom action hook in four places of this section. Named respectively 'components_{$custom_action}_before', components_{$custom_action}_container_begin', components_{$custom_action}_container_end', components_{$custom_action}_after' Will be sanitized. | ``''`` |
+| grid | boolean | Whether to display a grid or not | ``false`` |
+| grid_gap | string | The grid-gap for the enabled grid. Supports ``'none'``, ``'tiny'``, ``'small'``, ``'medium'``, ``'large'``, ``'huge'`` or ``'default'`` | ```'default'`` |
+| molecules | array | The optional molecules that are displayed in the section. | ``[]`` |
+| scroll | boolean | Whether to show a scroll down button at the bottom of the post header or not | ``false`` |
+| tag | string | The default HTML tag to display this section in | ``'section'`` |
 | video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
 
 &nbsp;
-## Post Header
-Displays the header within a post article
-
-| Property | Type | Description| Default Values |
-| -------------|-------------|-------------|-----|
-| atoms | array | The atoms displayed in the post header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``['title' => ['atom' => 'title', 'properties' => ['tag' => 'h1', 'attributes' => ['class' => 'entry-title']]]]`` |
-| container | boolean | Whether the post headers's content should be contained inside a container of be full-width | ``true`` |
-| scroll | boolean | Whether to show a scroll down button at the bottom of the post header or not | ``false`` |
-| video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
+## Post Header && Post Footer
+The Post Header and Post Footer are deprecated. Use the section molecule instead.
 
 &nbsp;
 ## Posts
@@ -154,12 +154,12 @@ Display a grid or list of posts
 | -------------|-------------|-------------|-----|
 | ajax | boolean | Whether to load paginated posts through ajax or not. | ``true`` |
 | attributes | array | The custom attributes for posts. | See below |
-| gridGap | string | The optional grid gap between the various posts. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``'default'`` |
+| grid_gap | string | The optional grid gap between the various posts. Supports ``'tiny'``, ``'small'``, ``'default'``, ``'medium'``, ``'large'``, ``'huge'`` and ``'none'``, | ``'default'`` |
 | infinite | boolean | Whether to load consecutive post pages through infinite scrolling or not | ``false`` |
 | pagination | array | The arguments for the pagination atom. | ``['type' => 'numbers']`` |
-| postProperties | array | The properties for each post in the grid. | See below |
+| post_properties | array | The properties for each post in the grid. | See below |
 | query | object | A WP_Query object containing the wanted posts | ``''`` |
-| queryArgs | array | The arguments for querying a post, based upon the WP_Query class | ``[]`` |
+| query_args | array | The arguments for querying a post, based upon the WP_Query class | ``[]`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | view | string | The style of the grids. Accepts list, grid or a custom class | ``'list'`` |
 | wrapper | string | Custom class for the wrapper around posts | ``''`` |
@@ -187,16 +187,16 @@ The following values are the default values for the postProperties property. Thi
             'itemtype'  => 'http://schema.org/BlogPosting'            
     ],
     // Indicates if we put author and other schema.org data within a blog bost
-    'blogSchema'    => true,                            
+    'blog_schema'    => true,                            
     // Accepts a set of atoms for within the content
-    'contentAtoms'  => [
+    'content_atoms'  => [
         'content' => [ 
             'atom'          => 'content', 
             'properties'    => ['type' => 'excerpt'] 
         ]
     ],   
     // Accepts a set of atoms for use in the post footer     
-    'footerAtoms'   => [                              
+    'footer_atoms'   => [                              
             'button' => [
                 'atom'          => 'button', 
                 'properties'    => ['float' => 'right', 'label' => __('View post', 'components'), 'link' => 'post', 'size' => 'small'] 
@@ -205,7 +205,7 @@ The following values are the default values for the postProperties property. Thi
     // The default grid. Accepts 'full', 'half', 'third', 'fourth', 'fifth' or an array with a pattern of these
     'grid' => '',    
      // Accepts a set of atoms for use in the post header    
-    'headerAtoms'   => [                              
+    'header_atoms'   => [                              
         'title' => [
             'atom'          => 'title', 
             'properties'    => ['attributes' => ['itemprop' => 'name headline', 'class' => 'entry-title'], 'tag' => 'h2', 'link' => 'post' ] 
@@ -229,7 +229,7 @@ Displays a common section
 | columns | array | Columns to display with their corresponding width and containing atoms. Use ['column' => 'half', 'atoms' => [['atom' => 'atom']]] | ``[]`` |
 | container | boolean | Whether the section's content should be contained inside a container or be full-width | ``true`` |
 | grid | boolean | Whether the section's content can be displayed in a grid | ``false`` |
-| gridGap | string | The gap between items within the grid | ``'default'`` |
+| grid_gap | string | The gap between items within the grid | ``'default'`` |
 | molecules | array | The molecules displayed in the section. Works similar as [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule), but you can specify molecules now. | ``[]`` |
 | tag | string | The tag used to display the section | ``'section'`` |
 | video | string | Accepts the complete URL of a video, which will be displayed as a video background. | ``''`` |
@@ -264,7 +264,7 @@ Displays a slider with custom slide content based upon Tinyslider
 | options | array | The Tinyslider options for the slider | See below  |
 | scroll | boolean | Adds a scroll button to the bottom of the slider. | ``false`` |
 | slides | array | The actual slides, an array with video, image, atoms and attributes keys. See the example below. | ``[]`` |
-| thumbnailSize | string | The default size for thumbnails, such as 'thumbnail'. If set, thumbnail navigation is added to the slides. Slides should have an image in the form of attachment IDs. | ``''`` |
+| thumbnail_size | string | The default size for thumbnails, such as 'thumbnail'. If set, thumbnail navigation is added to the slides. Slides should have an image in the form of attachment IDs. | ``''`` |
 
 ### Default values for the options property
 These are the default values for the options property. These options reflect the properties as they are [supported by Tinyslider](https://github.com/ganlanyuan/tiny-slider#options)
