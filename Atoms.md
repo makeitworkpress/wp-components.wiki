@@ -281,11 +281,13 @@ Displays a logo with accompanying rich snippets.
 | default_transparent | array| The logo for transparent headers. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | mobile | array | The logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | mobile_transparent | array | The transparent logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| mode | string | Accepts ``'logo'`` to display the site logo, or ``'title'`` to display the sites name | ``'logo'`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | size| string | The image size of the image that is loaded, such as ``'medium'`` or ``'full'``. | ``'medium'`` |
 | tablet | array | The logo image displayed for tablets. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | tablet_transparent | array | The transparent logo image displayed for tablets. Also accepts integers for attachment ids. | ``'large'`` |
-| title | string | The title for the logo | ``'esc_attr( get_bloginfo('name') )'`` |
+| title | string | The title for the logo | ``esc_attr( get_bloginfo('name') )`` |
+| url | string | The (custom) url for the logo | `` esc_url( get_bloginfo('url') ) `` |
 
 &nbsp;
 ## Map
