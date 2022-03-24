@@ -59,9 +59,9 @@ The author element displays a post author box, with a possible image and descrip
 | attributes | array | Custom attributes | See below |
 | avatar | string | The avatar image element for | ``get_avatar( $post->post_author, 100 )`` |
 | description | string | Author Description | ``get_the_author_meta( 'description' )`` |
-| imageFloat | string | The float of the author avatar. Accepts 'none', 'left', 'center', 'right' | ``'none'`` |
-| imageRounded | boolean| If the image should be rounded or not. | ``true`` |
-| jobTitle | string | An optional job title for the author | ``''`` |
+| image_float | string | The float of the author avatar. Accepts 'none', 'left', 'center', 'right' | ``'none'`` |
+| image_rounded | boolean| If the image should be rounded or not. | ``true`` |
+| job_title | string | An optional job title for the author | ``''`` |
 | name | string | The name of the author | ``get_the_author()`` |
 | prepend | string | A custom string before the author's name | ``''`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attribute. | ``true`` |
@@ -165,9 +165,9 @@ Displays a section with a comments form and list of comments, using the comments
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | closed | boolean | If comments are closed. | ``! comments_open()`` |
-| closedText | string | The text when comments are closed | ``__('Comments are closed.', 'components')`` |
+| closed_text | string | The text when comments are closed | ``__('Comments are closed.', 'components')`` |
 | form | string | The comments form | ``comment_form()`` |
-| haveComments | int| If there are comments | ``get_comments_number()`` |
+| have_comments | int| If there are comments | ``get_comments_number()`` |
 | next | string | The text for the next comments page when using comments pagination | ``'&rsaquo;'`` |
 | paged | boolean | If comments are paged | ``get_comment_pages_count() > 1 && get_option( 'page_comments' ) ? true : false`` |
 | prev | string | The text for the previous comments page when using comments pagination | ``'&lsaquo;'`` |
@@ -278,13 +278,13 @@ Displays a logo with accompanying rich snippets.
 | attributes| array | The custom logo attributes. | ``['href' =>  esc_url( home_url('/') ), 'itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/Organization',]`` |
 | alt | string | The alt text for the logo | ``'__('Logo', 'components')'`` |
 | default | array | The default logo image. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
-| defaultTransparent | array| The logo for transparent headers. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| default_transparent | array| The logo for transparent headers. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | mobile | array | The logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
-| mobileTransparent | array | The transparent logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
+| mobile_transparent | array | The transparent logo image displayed for cellphones. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 | size| string | The image size of the image that is loaded, such as ``'medium'`` or ``'full'``. | ``'medium'`` |
 | tablet | array | The logo image displayed for tablets. Also accepts integers for attachment ids. | ``['src' => '', 'height' => '', 'width' => '']`` |
-| tabletTransparent | array | The transparent logo image displayed for tablets. Also accepts integers for attachment ids. | ``'large'`` |
+| tablet_transparent | array | The transparent logo image displayed for tablets. Also accepts integers for attachment ids. | ``'large'`` |
 | title | string | The title for the logo | ``'esc_attr( get_bloginfo('name') )'`` |
 
 &nbsp;
@@ -471,8 +471,8 @@ Displays a selection of social icons, linking to social profiles
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| colorBackground| boolean | If the icons should have a background | ``true`` |
-| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
+| color_background| boolean | If the icons should have a background | ``true`` |
+| hover_item | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | icons | array | The default font awesome icons for each network | See below |
 | urls | array | The urls to profiles, in the format 'network' => 'url', e.g. ['facebook' => 'http://www.facebook.com/profile/'] | ``[]`` |
 | titles | array | Optional titles, displayed next to the icons, in the format 'network' => 'title', e.g. ['facebook' => 'Facebook']  | ``[]`` |
@@ -511,7 +511,7 @@ Displays a tabs component.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each tab. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
+| hover_item | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each tab. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | position | string | The position of the tabs, either top, right or left | ``'top'`` |
 | tabs | array | The different tabs, with keys as ids and an array with content, icon (as a Font Awesome string), link and title as keys | ``[]`` |
 
@@ -620,5 +620,5 @@ Displays a video
 | schema | boolean | Whether to display structured data or not. Also removes schematic attributes. | ``true`` |
 | thumbnail | string | The URL to the thumbnail of the video. | ``''`` |
 | video | string | The embed code, html5 video or src (URL) to a video. | ``''`` |
-| videoHeight | int | A custom height for the video. Applies if the video property is an URL. | ``''`` |
-| videoWidth | int | A custom width for the video. Applies if the video property is an url. | ``''`` |
+| video_height | int | A custom height for the video. Applies if the video property is an URL. | ``''`` |
+| video_width | int | A custom width for the video. Applies if the video property is an url. | ``''`` |
