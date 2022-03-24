@@ -357,7 +357,7 @@ The rating component stores it values in the components_rating meta field and th
 | -------------|-------------|-------------|-----|
 | attributes | array | Custom rate attributes | ``['itemprop' => 'aggregateRating', 'itemscope' => 'itemscope', 'itemtype'  => 'http://schema.org/AggregateRating']`` |
 | author | string | An optional author for this review | ``''`` |
-| authorType | string | The itemtype for this author | ``'http://schema.org/Person'`` |
+| author_type | string | The itemtype for this author | ``'http://schema.org/Person'`` |
 | count | string | The count of ratings | ``get_post_meta(get_the_ID(), 'components_rating_count', true)`` |
 | id | string | The id for the post that is rated | ``get_the_ID()`` |
 | max | string | The maximum rating value | ``5`` |
