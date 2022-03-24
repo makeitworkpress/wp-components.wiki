@@ -125,14 +125,14 @@ Displays a button.
 | Property | Type | Description| Default Values |
 | ------------- |-------------|-------------|-----|
 | attributes | array | Custom attributes | See below |
-| iconAfter| string | The icon before the label. Accepts a fontawesome string, such as 'user-o' | ``''`` |
-| iconBefore | string | The icon afterthe label. Accepts a fontawesome string, such as 'user-o' | ``''`` |
-| iconVisible | string | If the icon is visible by default or by hover. Accepts 'standard' or 'hover' | ``'standard'`` |
+| icon_after| string | The icon before the label. Accepts a FontAwesome string, such as 'fas fa-user' | ``''`` |
+| icon_before | string | The icon after the label. Accepts a FontAwesome string, such as 'fas fa-user' | ``''`` |
+| icon_visible | string | If the icon is visible by default or by hover. Accepts 'standard' or 'hover' | ``'standard'`` |
 | label | string | The button label | ``''`` |
 | size | string | The size of the button. Accepts 'none', 'small', 'large'. An empty size results in the default button. If set to none, renders a button without background, border and padding  | ``''`` |
 
 ### Default values for the attributes property
-If the key 'href' is set to 'post', it will link to the current post. Otherwise, it accepts a custom url.
+If the key 'href' is set to 'post', it will link to the current post. Otherwise, it accepts a custom URL.
 ```php
     'attributes'    => [
         'href'   => 'post',
@@ -202,10 +202,10 @@ Displays a copyright element, properly formatted with rich snippets.
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| copyright| string | The copyright symbol | ``'©'`` |
-| date| string | The copyright date | ``date('Y')`` |
+| copyright | string | The copyright symbol | ``'©'`` |
+| date | string | The copyright date | ``date('Y')`` |
 | itemtype | string | The default itemtype for the copyrightHolder | ``'http://schema.org/Organization'`` |
-| name| string | The name of the copyright holder | ``''`` |
+| name | string | The name of the copyright holder | ``''`` |
 
 &nbsp;
 ## Date
@@ -215,7 +215,7 @@ Displays the date in a time element.
 | -------------|-------------|-------------|-----|
 | attributes | array | Custom attributes for date | ``['datetime' => get_the_date('c'), 'itemprop' => 'datePublished']`` |
 | date | string | The displayed date | ``get_the_date()`` |
-| icon | string | Optional font awesome icon before the date, such as ``'clock-o'``. | ``''`` |
+| icon | string | Optional FontAwesome icon before the date, such as ``'fas fa-clock'``. | ``''`` |
 | schema | boolean | Whether to display Microdata or not. Also removes schematic attributes. | ``true`` |
 
 &nbsp;
@@ -249,11 +249,11 @@ Displays a simple unordered or ordered list
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | grid | boolean | Display the list as a grid. | ``false`` |
-| gridGap| string | The gap between grid items. | ``'default'`` |
-| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each item in the list. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
-| items | array | The array of items. Each item should be an array with a title key, and an optional icon (indicated by a [font-awesome icon class](https://fontawesome.com/v4.7.0/)), optional description and optional link key. | ``[]`` |
-| style| string | The style, either default or card (adds padding and a white background). | ``'default'`` |
-| titleTag| string | The optional title tag for the list item title. | ``'h4'`` |
+| grid_gap | string | The gap between grid items. | ``'default'`` |
+| hover_item | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each item in the list. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
+| items | array | The array of items. Each item should be an array with a title key, an optional icon (indicated by a FontAwesome icon class, such as ``'fas fa-user'``), optional description and optional link key. | ``[]`` |
+| style | string | The style, either default or card (adds padding and a white background). | ``'default'`` |
+| title_tag | string | The optional title tag for the list item title. | ``'h4'`` |
 
 ### Example
 ```php
@@ -373,7 +373,7 @@ Renders a scroll button that moves away from its parent element, or scrolls to t
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| icon | string | By default, a mouse icon is displayed. Use this to display a custom font-awesome icon, for example, 'angle-down' | ``''`` |
+| icon | string | By default, a mouse icon is displayed. Use this to display a custom font-awesome icon, for example, 'fas fa-angle-down' | ``''`` |
 | top | boolean | If set to true, this element scrolls to top | ``false`` |
 
 &nbsp;
@@ -408,10 +408,10 @@ Displays a set of sharing buttons
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
-| colorBackground | boolean | If the sharing buttons should have a background | ``true`` |
+| color_background | boolean | If the sharing buttons should have a background | ``true`` |
 | enabled | array | The networks that are enabled | ``[ 'facebook', 'twitter', 'linkedin', 'google-plus', 'pinterest', 'reddit', 'stumbleupon', 'pocket', 'whatsapp' ]`` |
 | fixed | boolean | If the shared icons should be fixed to the left of the screen | ``false`` |
-| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
+| hover_item | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | share | string | The label at the beginning of the sharing icons | ``__('Share:', 'wp-components')`` |
 | networks | array | How the sharing buttons are build up | See below |
 
@@ -437,7 +437,7 @@ The default sharing links are set-up with the networks attribute, and they get t
         'whatsapp'      => [ 'url' => 'whatsapp://send?text=' . $title . ' ' . $url, 'icon' => 'whatsapp' ]
    ]
 ```
-Optionally, each network supports the 'title' key if it should display a text next to it's icon.
+Optionally, each network supports the 'title' key if it should display a text next to its icon.
 
 The variables within these values are retrieved from the following code within the atom:
 ```php
@@ -480,20 +480,20 @@ Displays a selection of social icons, linking to social profiles
 ### Default values for the icons property
 ```php
     [
-        'email'         => 'envelope', 
-        'telephone'     => 'phone', 
+        'email'         => 'far fa-envelope', 
+        'telephone'     => 'far fa-phone', 
         'facebook'      => 'facebook', 
-        'instagram'     => 'instagram', 
-        'twitter'       => 'twitter', 
-        'linkedin'      => 'linkedin', 
-        'google-plus'   => 'google-plus', 
-        'youtube'       => 'youtube-play', 
-        'pinterest'     => 'pinterest', 
-        'dribbble'      => 'dribbble',
-        'behance'       => 'behance',
-        'reddit'        => 'reddit-alien', 
-        'stumbleupon'   => 'stumbleupon',
-        'whatsapp'      => 'whatsapp'
+        'instagram'     => 'fab fa-instagram', 
+        'twitter'       => 'fab fa-twitter', 
+        'linkedin'      => 'fab fa-linkedin', 
+        'google-plus'   => 'fab fa-google-plus', 
+        'youtube'       => 'fab fa-youtube-play', 
+        'pinterest'     => 'fab fa-pinterest', 
+        'dribbble'      => 'fab fa-dribbble',
+        'behance'       => 'fab fa-behance',
+        'reddit'        => 'fab fa-reddit-alien', 
+        'stumbleupon'   => 'fab fa-stumbleupon',
+        'whatsapp'      => 'fab fa-whatsapp'
     ]
 ```
 
@@ -516,7 +516,7 @@ Displays a tabs component.
 | tabs | array | The different tabs, with keys as ids and an array with content, icon (as a Font Awesome string), link and title as keys | ``[]`` |
 
 ### Example
-This example clarifies how tabs can be set-up.
+This example clarifies how tabs can be set up.
 
 ```php
 MakeitWorkPress\WP_Components\Build::atom( 'tabs', [
@@ -557,7 +557,7 @@ MakeitWorkPress\WP_Components\Build::atom( 'termlist', [
         'category' => [
             'after'   => '', // Custom content after the terms
             'before'  => '', // Custom content before the terms
-            'icon'    => 'folder' // The icon in front of the terms
+            'icon'    => 'far fa-folder' // The icon in front of the terms
             'seperator' => ',' // The category terms are seperated by comma
          ],
         // And we display terms from the post_tag taxonomy
@@ -580,10 +580,10 @@ Displays terms from a given taxonomy, either styled normally or as buttons. Each
 | after | string | The content after each term | ``''`` |
 | args | array | The arguments for get_terms | ``['taxonomy' => 'post_tag']`` |
 | before | string | The content before each term | ``''`` |
-| hoverItem | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
+| hover_item | string | The optional [hover.css class](https://github.com/IanLunn/Hover/blob/master/README.md#hovercss) applied to each social button. For this to work, [hover should also be set to true while booting the instance](https://github.com/makeitworkpress/wp-components/wiki#usage). | ``''`` |
 | seperator | string | The seperator between each term | ``'/'`` |
 | terms | array | An optional custom array of terms | ``[]`` |
-| termStyle | string | The style for displaying the terms, either 'normal' or 'button' | ``'normal'`` |
+| term_style | string | The style for displaying the terms, either 'normal' or 'button' | ``'normal'`` |
 
 &nbsp;
 ## Title
