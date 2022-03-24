@@ -119,7 +119,7 @@ Displays a site header
 | attributes | array | The custom properties for the header | ``['class' => 'molecule-header-top', 'itemscope' => 'itemscope', 'itemtype' => 'http://schema.org/WPHeader']`` |
 | container | boolean | Whether the header's content should be contained inside a container or be full-width | ``true`` |
 | fixed | boolean | Whether the header should stick to the top or not. | ``true`` |
-| head_room | boolean | If the header should hide when scrolling down, and display when scrolling up. | ``false`` |
+| headroom | boolean | If the header should hide when scrolling down, and display when scrolling up. | ``false`` |
 | shrink | boolean | If the header should shrink when scrolling down | ``false`` |
 | socket_atoms | array | The atoms displayed in the bottom part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
 | top_atoms | array | The atoms displayed in the top part of the header. See [rendering atoms](https://github.com/makeitworkpress/wp-components/wiki/Molecules#rendering-atoms-inside-a-molecule). | ``[]`` |
