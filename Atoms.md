@@ -144,6 +144,8 @@ If the key 'href' is set to 'post', it will link to the current post. Otherwise,
 ## Callback
 Executes a function using call_user_func. Accepts the name of a function or a class method in the form of an array [$this, 'method']
 
+This atom is only available through PHP. It is not available as block, and is not rendered when it is nested in a block (such as in a section or header block).
+
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
 | callback | array or string | The function that should be executed. | ``''`` |
@@ -502,6 +504,8 @@ Displays a selection of social icons, linking to social profiles
 &nbsp;
 ## String
 Echoes a string
+
+This atom is only available through PHP. It is not available as block, and is not rendered when it is nested in a block (such as in a section or header block).
 
 | Property | Type | Description| Default Values |
 | -------------|-------------|-------------|-----|
